@@ -513,7 +513,7 @@ const CONFIG = {
   UTM: { utm_source: "advent_calendar", utm_medium: "landing", utm_campaign: "secret_santa_2026" },
   ASSETS: "assets/",                    // folder with cover.jpg, mission-01.jpg …
   CAMPAIGN_URL: location.href.split("?")[0].split("#")[0],
-  START_UTC: Date.UTC(2026, 11, 15, 0, 0, 0),   // Dec 15 00:00 UTC
+  START_UTC: Date.UTC(2026, 11, 14, 19, 0, 0),  // Dec 15 00:00 Almaty time (UTC+5) = Dec 14 19:00 UTC
   END_UTC:   Date.UTC(2026, 11, 25, 0, 0, 0),   // Dec 25 00:00 UTC (exclusive)
   // sha-256 of accepted hidden-gift answers (uppercase) so the answer isn't in the source.
   // Case, spaces, punctuation and Cyrillic look-alike letters are ignored: jingle, Jingle, J I N G L E, джингл all pass.
@@ -536,13 +536,13 @@ en: {
   santa_off: "SANTA: OFFLINE",
   cams: ["NORTH POLE HQ","CAM 01 · KITCHEN","CAM 02 · OFFICE","CAM 03 · TERMINAL","CAM 04 · NO SIGNAL"],
   live: "LIVE", lost: "SIGNAL LOST",
-  cd_pre: "MISSION BRIEFING STARTS IN · UTC", cd_live: "MISSIONS CLOSE IN · UTC",
+  cd_pre: "MISSION BRIEFING STARTS IN", cd_live: "MISSIONS CLOSE IN",
   cd_closed: "The operation is closed. Winners are announced December 28, 2026.",
   cd_units: ["days","hrs","min","sec"],
   how_eyebrow: "Briefing", how_h2: "How it works",
   steps: [
     ["01","Join and pick 3 gifts","Use your Coinhold account email and choose up to three gifts. Your wishlist locks once you submit."],
-    ["02","10 missions, open at once","All missions open on Dec 15 at 00:00 UTC. Do them all in one day or at your own pace until Dec 24, 23:59 UTC."],
+    ["02","10 missions, open at once","All missions open on Dec 15 at 00:00 Almaty time (UTC+5). Do them all in one day or at your own pace until Dec 24, 23:59 UTC."],
     ["03","Hit the Code target","Each gift has a Code target. Reach it and you're in that gift's draw. Codes aren't spent, so one total can unlock several draws."]
   ],
   dash_eyebrow: "Agent dossier", dash_h2: "Your Secret Codes", balance: "Code balance",
@@ -612,11 +612,11 @@ en: {
   e_image: "Upload an image file.", e_big: "That file is over {mb} MB.", e_shot: "Upload a screenshot of your published post.",
   e_handle: "Enter the username or handle you used.", e_wish: "Tell us your wish first.",
   e_network: "Transmission failed. Check your connection and try again.", e_generic: "Something went wrong. Try again.",
-  e_not_found: "No agent found with this email and Agent ID.", e_closed: "The campaign has closed.", e_not_started: "Missions open on December 15, 00:00 UTC.",
+  e_not_found: "No agent found with this email and Agent ID.", e_closed: "The campaign has closed.", e_not_started: "Missions open on December 15, 00:00 Almaty time (UTC+5).",
   e_not_registered: "Complete Mission 01 first.", e_file: "We couldn't save the screenshot. Try a smaller image.",
   e_no_sheet: "Restore needs the Google Sheet to be connected (CONFIG.SHEET_ENDPOINT).",
-  t_locked_pre: "Classified until {date}, 00:00 UTC.", t_closed: "The operation has closed.",
-  t_locked: "Mission {d} opens {date}, 00:00 UTC.", t_enlist: "Enlist first: complete Mission 01, or restore your progress.",
+  t_locked_pre: "Classified until {date}, 00:00 Almaty time (UTC+5).", t_closed: "The operation has closed.",
+  t_locked: "Mission {d} opens {date}, 00:00 Almaty time (UTC+5).", t_enlist: "Enlist first: complete Mission 01, or restore your progress.",
   t_copied: "Link copied. Paste it into your post.",
   decrypting: "DECRYPTING TRANSMISSION FROM SANTA HQ…", decoded: "TRANSMISSION DECODED",
   mission_complete: "Mission complete", back_hq: "Back to HQ",
@@ -638,13 +638,13 @@ ru: {
   santa_off: "САНТА: НЕ В СЕТИ",
   cams: ["ШТАБ · СЕВЕРНЫЙ ПОЛЮС","КАМЕРА 01 · КУХНЯ","КАМЕРА 02 · КАБИНЕТ","КАМЕРА 03 · ТЕРМИНАЛ","КАМЕРА 04 · НЕТ СИГНАЛА"],
   live: "В ЭФИРЕ", lost: "СИГНАЛ ПОТЕРЯН",
-  cd_pre: "ДО НАЧАЛА ОПЕРАЦИИ · UTC", cd_live: "ДО ЗАВЕРШЕНИЯ МИССИЙ · UTC",
+  cd_pre: "ДО НАЧАЛА ОПЕРАЦИИ", cd_live: "ДО ЗАВЕРШЕНИЯ МИССИЙ",
   cd_closed: "Операция завершена. Победителей объявим 28 декабря 2026 года.",
   cd_units: ["дн","ч","мин","сек"],
   how_eyebrow: "Брифинг", how_h2: "Как это работает",
   steps: [
     ["01","Вступи и выбери 3 подарка","Укажи почту от аккаунта Coinhold и выбери до трёх подарков. После отправки вишлист изменить нельзя."],
-    ["02","10 миссий сразу","Все миссии открываются 15 декабря в 00:00 UTC. Выполни их за один день или в своём темпе до 24 декабря, 23:59 UTC."],
+    ["02","10 миссий сразу","Все миссии открываются 15 декабря в 00:00 по Алматы (UTC+5). Выполни их за один день или в своём темпе до 24 декабря, 23:59 UTC."],
     ["03","Набери нужное число кодов","У каждого подарка есть порог кодов. Набери его — и ты в розыгрыше. Коды не тратятся, поэтому один баланс открывает сразу несколько розыгрышей."]
   ],
   dash_eyebrow: "Досье агента", dash_h2: "Твои Секретные коды", balance: "Баланс кодов",
@@ -714,11 +714,11 @@ ru: {
   e_image: "Загрузи изображение.", e_big: "Файл больше {mb} МБ.", e_shot: "Загрузи скриншот опубликованного поста.",
   e_handle: "Укажи ник, с которого подписался.", e_wish: "Сначала напиши желание.",
   e_network: "Связь прервалась. Проверь интернет и попробуй ещё раз.", e_generic: "Что-то пошло не так. Попробуй ещё раз.",
-  e_not_found: "Агент с такой почтой и ID не найден.", e_closed: "Кампания завершена.", e_not_started: "Миссии откроются 15 декабря в 00:00 UTC.",
+  e_not_found: "Агент с такой почтой и ID не найден.", e_closed: "Кампания завершена.", e_not_started: "Миссии откроются 15 декабря в 00:00 по Алматы (UTC+5).",
   e_not_registered: "Сначала выполни Миссию 01.", e_file: "Не удалось сохранить скриншот. Попробуй файл поменьше.",
   e_no_sheet: "Для восстановления нужно подключить Google Таблицу (CONFIG.SHEET_ENDPOINT).",
-  t_locked_pre: "Засекречено до {date}, 00:00 UTC.", t_closed: "Операция завершена.",
-  t_locked: "Миссия {d} откроется {date}, 00:00 UTC.", t_enlist: "Сначала выполни Миссию 01 или восстанови прогресс.",
+  t_locked_pre: "Засекречено до {date}, 00:00 по Алматы (UTC+5).", t_closed: "Операция завершена.",
+  t_locked: "Миссия {d} откроется {date}, 00:00 по Алматы (UTC+5).", t_enlist: "Сначала выполни Миссию 01 или восстанови прогресс.",
   t_copied: "Ссылка скопирована. Вставь её в пост.",
   decrypting: "РАСШИФРОВКА СООБЩЕНИЯ ИЗ ШТАБА САНТЫ…", decoded: "СООБЩЕНИЕ РАСШИФРОВАНО",
   mission_complete: "Миссия выполнена", back_hq: "Вернуться в штаб",
@@ -907,11 +907,11 @@ function applyStatic(){
 const now = () => PREVIEW && /^\d+$/.test(params.get("preview")||"")
   ? CONFIG.START_UTC + (Number(params.get("preview"))-1)*864e5 + 36e5   // ?preview=N simulates day N
   : Date.now();
-const unlockAt = d => CONFIG.START_UTC;   // all 10 missions open together on Dec 15, 00:00 UTC
+const unlockAt = d => CONFIG.START_UTC;   // all 10 missions open together on Dec 15, 00:00 Almaty time
 function phase(){ const x=now(); return x < CONFIG.START_UTC ? "pre" : x >= CONFIG.END_UTC ? "closed" : "live"; }
 function isUnlocked(d){ if(PREVIEW && !/^\d+$/.test(params.get("preview")||"")) return true; return phase()==="live" && now() >= unlockAt(d); }
 function currentDay(){ const x=now(); if(x<CONFIG.START_UTC||x>=CONFIG.END_UTC) return 0; return Math.floor((x-CONFIG.START_UTC)/864e5)+1; }
-const fmtDate = d => new Date(unlockAt(d)).toLocaleDateString(LANG==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","");
+const fmtDate = d => new Date(unlockAt(d)).toLocaleDateString(LANG==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short",timeZone:"Asia/Almaty"}).replace(".","");
 
 /* ============================================================
    NETWORK → Google Sheet
@@ -1462,7 +1462,10 @@ $("#mClose").addEventListener("click", closeModal);
 $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
 $("#rvClose").addEventListener("click", ()=>{ $("#reveal").classList.remove("show","stamped"); document.getElementById("calendar").scrollIntoView({behavior:"smooth"}); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeModal(); $("#reveal").classList.remove("show","stamped"); } });
-applyStatic(); renderAll(); renderCountdown(); setInterval(renderCountdown,1000);
+applyStatic(); renderAll(); renderCountdown();
+// When the campaign starts or ends while the page is open, redraw the mission cards too
+let lastPhase = phase();
+setInterval(()=>{ renderCountdown(); const ph=phase(); if(ph!==lastPhase){ lastPhase=ph; renderAll(); } },1000);
 </script>
 </body>
 </html>
