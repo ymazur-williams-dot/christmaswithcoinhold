@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJMV26K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -513,6 +519,7 @@ const CONFIG = {
     support:    "support@emcd.io"
   },
   // Added to website links in Missions 02, 04, 05; utm_content is set per mission (mission02_card, mission04_grow, mission05_autoearn)
+  APP_ONLY: ["card"],   // these missions show only the "Open in the app" button (no website link)
   UTM: { utm_source: "advent_calendar", utm_medium: "landing", utm_campaign: "secret_santa_2026" },
   ASSETS: "assets/",                    // folder with cover.jpg, mission-01.jpg …
   CAMPAIGN_URL: location.href.split("?")[0].split("#")[0],
@@ -1105,7 +1112,7 @@ function missionForm(m){
       ${errEl}<button class="btn btn-primary" type="submit">${tx.cta}</button>
       <button type="button" class="link-btn" data-restore>${t("restore_link")}</button></form>`;
     case "product": {
-      const web=`<a class="btn btn-ghost" href="${esc(webLink(m))}" target="_blank" rel="noopener">${t("on_web")} ↗</a>`;
+      const web = CONFIG.APP_ONLY.includes(m.link) ? "" : `<a class="btn btn-ghost" href="${esc(webLink(m))}" target="_blank" rel="noopener">${t("on_web")} ↗</a>`;
       const app=CONFIG.LINKS[m.link+"App"] ? `<a class="btn btn-ghost" href="${esc(CONFIG.LINKS[m.link+"App"])}" target="_blank" rel="noopener">${t("in_app")} ↗</a>` : "";
       return `<div class="form">
       <div class="row link-row">${IS_TOUCH ? app+web : web+app}</div>
