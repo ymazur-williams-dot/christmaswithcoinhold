@@ -507,6 +507,9 @@ const CONFIG = {
     telegram: "https://t.me/coinhold_wallet",
     x:        "https://x.com/coinhold_wallet",
     instagram:"https://www.instagram.com/emcd_global/",
+    // Russian version (CIS): own Telegram and Instagram, no X in the footer
+    telegramRu:  "https://t.me/+_TZaX-vxIJYwMmRi",
+    instagramRu: "https://www.instagram.com/emcd_ru",
     support:    "support@emcd.io"
   },
   // Added to website links in Missions 02, 04, 05; utm_content is set per mission (mission02_card, mission04_grow, mission05_autoearn)
@@ -891,8 +894,15 @@ function setLang(l){
   if(open === "restore") openRestore($("#rsEmail") ? $("#rsEmail").value : "");
   else if(open) openDay(open);
 }
+function footerLinks(){
+  const ru = LANG==="ru", L = CONFIG.LINKS;
+  $("#ftTg").href = ru ? L.telegramRu : L.telegram;
+  $("#ftIg").href = ru ? L.instagramRu : L.instagram;
+  $("#ftX").href = L.x; $("#ftX").hidden = ru;
+}
 function applyStatic(){
   document.documentElement.lang = LANG;
+  footerLinks();
   document.title = t("doc_title");
   document.querySelector('meta[name=description]').setAttribute("content", t("doc_desc"));
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
@@ -1440,7 +1450,7 @@ let tt; function toast(s){ const el=$("#toast"); el.textContent=s; el.classList.
    BOOT
    ============================================================ */
 $("#tncLink").href = CONFIG.TNC_URL;
-$("#ftTg").href = CONFIG.LINKS.telegram; $("#ftX").href = CONFIG.LINKS.x; $("#ftIg").href = CONFIG.LINKS.instagram;
+
 $("#ftMail").href = "mailto:" + CONFIG.LINKS.support; $("#ftMail").textContent = CONFIG.LINKS.support;
 if(params.has("reset")){ try{ localStorage.removeItem(KEY); }catch(e){} state={done:{}};
   const u=new URL(location.href); u.searchParams.delete("reset"); history.replaceState(null,"",u); }
