@@ -845,9 +845,13 @@ const MAX_CODES = MISSIONS.reduce((s,m)=>s+m.codes,0);
 /* ============================================================
    STATE (local cache; the Google Sheet is the record of truth)
    ============================================================ */
-const KEY = "coinhold_advent_2026";
 const params = new URLSearchParams(location.search);
-const PREVIEW = params.has("preview");
+const KEY = params.has("stage") ? "coinhold_advent_2026_stage" : "coinhold_advent_2026";   // stage progress kept apart from real progress
+// ?stage = test version for analysts: all missions open, nothing is sent to the sheet, GTM events carry advent_env:"stage"
+const STAGE = params.has("stage");
+const PREVIEW = params.has("preview") || STAGE;
+const ENV = STAGE ? "stage" : params.has("preview") ? "preview" : "production";
+try{ (window.dataLayer=window.dataLayer||[]).push({advent_env: ENV}); }catch(e){}
 let state = load();
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {} }catch(e){ return {} } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)) }catch(e){} }
@@ -939,6 +943,7 @@ async function send(payload){
 // Google Form: write-only, the answer can't be read back (no-cors), so a sent request counts as saved
 const FORM_MODE = !!(CONFIG.FORM && CONFIG.FORM.action);
 async function sendForm(body){
+  if(STAGE){ console.info("[stage] not sent to the sheet:", body.type, body.day||1); return body.type==="register" ? {ok:true, codes:2, agentId:body.agentId} : {ok:true, codes:body.codes}; }
   const F=CONFIG.FORM.fields, fd=new URLSearchParams();
   const put=(k,v)=>{ if(F[k] && v!=null && v!=="") fd.append(F[k], String(v).slice(0,2000)); };
   const details = body.answer || body.wish || (body.handle ? `${body.network}: ${body.handle}` : "") || (body.postcard ? JSON.stringify(body.postcard) : "");
@@ -1140,7 +1145,7 @@ function setBusy(btn, on, label){ if(!btn) return; btn.disabled = on; if(on){ bt
 const fErr = s => { const e=$("#fErr"); if(e) e.textContent = s||""; };
 
 // Events for Google Tag Manager — no email or other personal data
-function track(event, data){ try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event}, data||{})); }catch(e){} }
+function track(event, data){ try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event, advent_env: ENV}, data||{})); }catch(e){} }
 document.addEventListener("click", e=>{ const a=e.target.closest(".link-row a"); if(!a) return;
   track("advent_product_click", {link_type: /onelink\.me/.test(a.href) ? "app" : "website", link_url: a.href.split("?")[0], mission_day: Number((currentModal||"").toString().replace(/\D/g,""))||null}); });
 async function complete(m, payload, btn){
@@ -1456,7 +1461,13 @@ if(FORM_MODE){ document.documentElement.classList.add("form-mode");
     m.en.cta="Send link"; m.ru.cta="Отправить ссылку";
     m.en.req=m.en.req.replace("Upload a screenshot","Paste the link to your post");
     m.ru.req=m.ru.req.replace("Загрузи скриншот","Вставь ссылку на пост"); }); }
-if(PREVIEW){ const b=$("#previewBar"); b.hidden=false; b.textContent = `PREVIEW MODE · ${/^\d+$/.test(params.get("preview")||"")?`simulating day ${params.get("preview")}`:"all doors unlocked"} · ${FORM_MODE?"Google Form connected":CONFIG.SUPABASE_URL?"database connected":CONFIG.SHEET_ENDPOINT?"server connected":"database NOT connected (offline)"} · add ?reset to clear your local progress`; }
+if(STAGE){ const b=$("#previewBar"); b.hidden=false;
+  b.textContent = LANG==="ru" ? "ТЕСТОВАЯ ВЕРСИЯ (STAGE) · все миссии открыты · заявки НЕ сохраняются · события GTM с advent_env=stage" : "STAGE · all missions open · entries are NOT saved · GTM events carry advent_env=stage";
+  const rb=document.createElement("button"); rb.type="button"; rb.textContent=LANG==="ru"?"Сбросить прогресс":"Reset progress";
+  rb.style.cssText="margin-left:10px;font:inherit;padding:2px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer";
+  rb.addEventListener("click",()=>{ try{ localStorage.removeItem(KEY); }catch(e){} state={done:{}}; closeModal(); renderAll(); window.scrollTo({top:0}); });
+  b.append(rb);
+} else if(PREVIEW){ const b=$("#previewBar"); b.hidden=false; b.textContent = `PREVIEW MODE · ${/^\d+$/.test(params.get("preview")||"")?`simulating day ${params.get("preview")}`:"all doors unlocked"} · ${FORM_MODE?"Google Form connected":CONFIG.SUPABASE_URL?"database connected":CONFIG.SHEET_ENDPOINT?"server connected":"database NOT connected (offline)"} · add ?reset to clear your local progress`; }
 document.addEventListener("click", e=>{
   const lb=e.target.closest(".lang-switch button"); if(lb){ if(lb.dataset.lang!==LANG) setLang(lb.dataset.lang); return; }
   if(e.target.closest("[data-restore]")){ e.preventDefault(); const em=$("#fEmail"); openRestore(em?em.value.trim():""); return; }
