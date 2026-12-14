@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P73QKXS4');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be Your Own Santa — Coinhold Advent Calendar</title>
+<meta name="description" content="Santa's offline. Complete 10 missions, collect Secret Codes and unlock gift draws.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Be Your Own Santa — Coinhold Advent Calendar">
+<meta property="og:description" content="Santa's offline. Complete 10 missions, collect Secret Codes and unlock gift draws.">
+<meta property="og:image" content="https://christmaswithcoinhold.com/assets/cover.jpg">
+<meta property="og:url" content="https://christmaswithcoinhold.com/">
+<meta name="twitter:image" content="https://christmaswithcoinhold.com/assets/cover.jpg">
+<link rel="canonical" href="https://christmaswithcoinhold.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/coinhold-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111111; --bg-2:#171717; --bg-3:#1f1f1f; --bg-4:#2a2a2a;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#ffffff; --text-2:#d6d6d6; --muted:#a3a3a3; --dim:#6e6e6e;
+  --orange:#ff6a13; --amber:#ffa31a; --yellow:#ffb31f;
+  --glow:0 0 6px rgba(255,106,19,.9),0 0 22px rgba(255,90,0,.55);
+  --crt:#4dff8f; --crt-dim:#1d6b3b; --red:#e3262f; --pine:#1f8f4e;
+  --brand:#8f42ff;
+  --radius:12px; --radius-md:16px;
+  --display:Unbounded,"Arial Black",system-ui,sans-serif;
+  --sans:Manrope,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--amber)}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+.display{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.98}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+h1,h2,h3{margin:0}
+h2.display{font-size:clamp(1.75rem,5vw,3rem)}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;height:3.5rem;padding:0 1.6rem;border-radius:var(--radius);border:1px solid transparent;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease;white-space:nowrap}
+.btn-primary{background:#fff;color:#111}
+.btn-primary:hover{background:#e6e6e6}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn[disabled]{background:var(--bg-3);color:var(--dim);cursor:not-allowed}
+.btn-sm{height:2.5rem;padding:0 1rem;font-size:.875rem;border-radius:10px}
+.link-btn{background:none;border:0;padding:6px 0;color:var(--amber);font-size:.875rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:center}
+.link-btn:hover{color:#fff}
+
+/* SIGNAL bar — from the mission creatives */
+.signal{display:flex;align-items:center;gap:14px}
+.signal .segs{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.signal .segs i{height:12px;border-radius:2px;background:
+  repeating-linear-gradient(90deg,#2b2b2b 0 1px,#1c1c1c 1px 3px),#1c1c1c;transition:background .3s,box-shadow .3s}
+.signal .segs i.on{background:linear-gradient(180deg,#ff8a2a,#ff5a0a);box-shadow:var(--glow)}
+.signal .segs i.on::after{content:"";display:block;margin:5px 22%;height:2px;border-radius:2px;background:rgba(255,220,150,.55)}
+.signal .lbl{font-weight:500;color:var(--amber);white-space:nowrap;font-size:.9375rem}
+.signal .lbl.caught{color:var(--crt);text-shadow:0 0 10px rgba(77,255,143,.55)}
+
+/* CODES badge — the yellow glowing tile */
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffb825,#ff9d14);border:3px solid var(--orange);box-shadow:var(--glow);color:#141414;border-radius:3px;padding:6px 10px 5px;line-height:1;text-align:center}
+.badge b{font-family:var(--display);font-weight:900;font-size:1.6rem;letter-spacing:-.02em}
+.badge span{font-weight:700;font-size:.6875rem;letter-spacing:.02em;text-transform:uppercase;margin-top:3px}
+.badge.lg{padding:14px 20px 12px;border-width:4px}
+.badge.lg b{font-size:4.5rem}
+.badge.lg span{font-size:1.25rem;margin-top:6px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(17,17,17,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo img{height:26px;width:auto}
+.logo b{font-weight:700;font-size:1.0625rem;letter-spacing:-.02em}
+.logo small{display:block;font-size:.6875rem;color:var(--dim);line-height:1;margin-top:2px}
+.top-right{display:flex;align-items:center;gap:8px}
+.lang-switch{display:flex;background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang-switch button{border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:.75rem;font-weight:700;padding:6px 9px;border-radius:7px;cursor:pointer}
+.lang-switch button[aria-pressed=true]{background:#fff;color:#111}
+.chip{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffb825,#ff9d14);border:2px solid var(--orange);box-shadow:var(--glow);color:#141414;border-radius:4px;padding:5px 9px;font-weight:800;font-size:.8125rem;white-space:nowrap}
+.chip b{font-family:var(--display);font-weight:900}
+@media(max-width:480px){.logo img{height:22px}#headerCta{display:none}}
+.preview-bar{background:repeating-linear-gradient(45deg,#2a1a00 0 12px,#1f1400 12px 24px);color:var(--amber);font-family:var(--mono);font-size:.75rem;text-align:center;padding:6px 16px;letter-spacing:.04em}
+
+/* hero — shared cover art (same image for EN and RU) */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 100% 55%,rgba(70,12,2,.85),transparent 70%),linear-gradient(90deg,#031405 0%,#041007 45%,#030a03 70%,#1a0802 100%)}
+.hero .cover{position:relative;width:100%;aspect-ratio:1585/925;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.hero .cover img{position:absolute;inset:4% 6% 4% 4%;width:90%;height:92%;object-fit:contain;object-position:center;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 5%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.hero .wrap{position:relative;z-index:1;padding-top:8px;padding-bottom:56px}
+.hero .cover{z-index:1}
+/* Santa backdrop on the right, behind the sign and the copy */
+.hero .santa-bg{position:absolute;z-index:0;top:0;right:0;bottom:0;width:78%;pointer-events:none;opacity:.7;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 70%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 70%,transparent);mask-composite:intersect}
+.hero .santa-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 42%}
+.hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(1.85rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.02em;margin:18px 0 14px}
+.hero .lede{font-size:clamp(1.0625rem,1.6vw,1.25rem);font-weight:400;color:var(--text-2)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(min-width:1120px){
+  .hero{min-height:560px;display:flex;align-items:center}
+  .hero .santa-bg{width:min(46%,680px);opacity:.95}
+  .hero .santa-bg img{object-position:80% 46%}
+  .hero .cover{position:absolute;top:0;bottom:0;left:max(46%,540px);right:3%;width:auto;max-width:900px;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%);mask-image:linear-gradient(to right,transparent 0,#000 6%)}
+  .hero .cover img{inset:8% 4% 8% 2%;width:94%;height:84%;object-fit:contain;object-position:left center}
+  .hero .wrap{width:100%;padding-top:64px;padding-bottom:72px}
+  .hero .copy{max-width:44%}
+}
+.countdown{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap;align-items:flex-end}
+.cd-label{width:100%;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
+.cd-box{background:rgba(0,0,0,.45);border:1px solid var(--line-2);border-radius:10px;padding:10px 10px 8px;min-width:62px;text-align:center}
+.cd-box b{display:block;font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;color:var(--amber);text-shadow:var(--glow)}
+.cd-box span{font-size:.6875rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+
+/* sections */
+section.block{padding:72px 0}
+.section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;max-width:760px}
+.section-head p{font-weight:300;font-size:1.0625rem}
+
+/* steps */
+.steps{display:grid;gap:12px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px}
+.step .n{font-family:var(--display);font-weight:900;font-size:2.5rem;color:var(--amber);text-shadow:var(--glow);line-height:1}
+.step h3{font-family:var(--display);font-weight:700;font-size:1.125rem;text-transform:uppercase;margin:16px 0 8px;line-height:1.15}
+.step p{font-weight:300}
+
+/* dashboard */
+.dash{display:grid;gap:12px}
+@media(min-width:960px){.dash{grid-template-columns:380px 1fr}}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px}
+.dossier{position:relative;overflow:hidden;background:radial-gradient(400px 260px at 100% 0%,rgba(255,106,19,.14),transparent 70%),var(--bg-2)}
+.dossier .row-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 8px}
+.big-codes{font-family:var(--display);font-weight:900;font-size:4.2rem;line-height:.9}
+.big-codes small{font-size:1rem;color:var(--dim);font-weight:700}
+.agent-id{font-family:var(--mono);font-size:.8125rem;color:var(--muted);word-break:break-all}
+.prog-list{display:grid;gap:16px}
+.prog{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center}
+.prog .ico{width:48px;height:48px;border-radius:12px;background:var(--bg-3);display:grid;place-items:center}
+.prog .ico svg{width:28px;height:28px}
+.bar{height:8px;border-radius:2px;background:repeating-linear-gradient(90deg,#2b2b2b 0 1px,#1c1c1c 1px 3px),#1c1c1c;overflow:hidden;margin-top:8px}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,#ff5a0a,#ffa31a);box-shadow:var(--glow);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.prog .state{font-family:var(--mono);font-size:.75rem;text-align:right;color:var(--muted);white-space:nowrap}
+.prog .state.ok{color:var(--crt)}
+.empty-dash{display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:center;height:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.form-mode [data-restore]{display:none!important}
+.link-row .btn{flex:1 1 230px;justify-content:center;text-align:center}
+.row > .btn{flex:1}
+
+/* mission cards */
+.calendar{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.calendar{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.calendar{grid-template-columns:repeat(5,1fr)}}
+.door{position:relative;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:14px 12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s}
+.door:hover:not(.locked){transform:translateY(-4px);border-color:rgba(255,106,19,.6);box-shadow:0 0 30px rgba(255,90,0,.18)}
+.door .mnum{font-weight:600;font-size:.875rem}
+.door .when{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:var(--dim);margin-top:-6px;white-space:nowrap}
+.door .obj{width:100%;aspect-ratio:1/1;display:grid;place-items:center}
+.door .obj img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%)}
+.door .title{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(.8rem,2.6vw,1rem);line-height:1.05;min-height:2.1em;display:flex;align-items:center}
+.door .sub{font-size:.75rem;font-weight:300;color:var(--muted);line-height:1.3;min-height:2.6em}
+.door .badge,.door .cleared{margin-top:auto}
+.door.locked{cursor:not-allowed}
+.door.locked .obj{filter:grayscale(1) brightness(.35) blur(1.5px)}
+.door.locked .title,.door.locked .mnum{color:var(--dim)}
+.door .lock{position:absolute;top:50%;left:50%;transform:translate(-50%,-90%);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;color:var(--muted)}
+.door.done{border-color:rgba(77,255,143,.35)}
+.door .cleared{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:4px;background:#0d1f14;border:2px solid var(--crt-dim);color:var(--crt);font-family:var(--mono);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-shadow:0 0 8px rgba(77,255,143,.7)}
+.door.today::before{content:attr(data-new);position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.5625rem;font-weight:700;color:#111;background:var(--amber);padding:3px 6px;border-radius:3px;letter-spacing:.08em;box-shadow:var(--glow);z-index:2}
+
+/* stand-in device for missions without a creative yet */
+.device{width:72%;aspect-ratio:1/1;border-radius:26%;background:linear-gradient(160deg,#3a3a3a,#222);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.6);display:grid;place-items:center;position:relative}
+.device::after{content:"";position:absolute;right:12%;bottom:12%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffc24a,#ff7a10);box-shadow:0 0 10px rgba(255,106,19,.7)}
+.device .crt{width:64%;aspect-ratio:1.1/1;border-radius:18%;background:radial-gradient(circle at 45% 40%,#173d26,#0a1a10 75%);border:4px solid #151515;display:grid;place-items:center;box-shadow:inset 0 0 18px rgba(77,255,143,.25)}
+.device .crt svg{width:56%;height:56%;filter:drop-shadow(0 0 6px rgba(77,255,143,.8))}
+
+/* prizes */
+.prizes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.prizes{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.prizes{grid-template-columns:repeat(5,1fr)}}
+.prize{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;display:flex;flex-direction:column;gap:10px}
+.prize .art{aspect-ratio:1.25;border-radius:12px;background:radial-gradient(circle at 50% 45%,rgba(255,106,19,.18),transparent 70%),var(--bg-3);display:grid;place-items:center}
+.prize .art svg{width:52%;height:52%;filter:drop-shadow(0 0 8px rgba(255,140,30,.45))}
+.prize h3{font-size:.875rem;line-height:1.25;font-weight:600}
+.prize .target{font-family:var(--mono);font-size:.6875rem;color:var(--amber)}
+.prize .pin{position:absolute;top:10px;right:10px;background:var(--amber);color:#111;font-family:var(--mono);font-weight:700;font-size:.5625rem;padding:3px 6px;border-radius:3px;letter-spacing:.06em}
+.disclaimer{margin-top:20px;font-size:.75rem;color:var(--dim)}
+
+/* faq */
+.faq{display:grid;gap:8px;max-width:860px}
+details{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--amber)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--muted);font-weight:300}
+
+footer.site-footer{background:#000;border-top:1px solid var(--line);padding:56px 0 48px;color:var(--muted);font-size:.9375rem;line-height:1.6}
+.site-footer .wrap{display:flex;flex-direction:column;gap:48px}
+.site-footer a{color:#9b6bff;text-decoration:none}
+.site-footer a:hover{color:#b893ff}
+.ft-top{display:grid;grid-template-columns:auto 1fr auto;gap:24px 64px;align-items:start}
+.ft-logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0}
+.ft-logo img{display:block;height:32px;width:auto}
+.ft-logo span{margin:-1px 0 0 63px;font-size:.625rem;font-weight:600;color:#fff;letter-spacing:.01em}
+.ft-text{max-width:620px}
+.ft-text p{margin:0 0 12px}
+.ft-text p:last-child{margin:0}
+.ft-social{display:flex;gap:12px}
+.ft-social a{display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--line-2);border-radius:12px;color:#fff;transition:border-color .2s,background .2s}
+.ft-social a:hover{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
+.ft-bottom{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 40px;align-items:center}
+.ft-links{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center}
+.ft-contact{text-align:right}
+@media(max-width:1000px){
+  .ft-top{grid-template-columns:1fr auto}
+  .ft-text{grid-column:1/-1;grid-row:2}
+  .ft-bottom{grid-template-columns:1fr;justify-items:start}
+  .ft-links{justify-content:flex-start;gap:10px 28px}
+  .ft-contact{text-align:left}
+  .ft-copy{order:3}
+}
+@media(max-width:480px){
+  footer.site-footer{padding:40px 0 36px;font-size:.875rem}
+  .site-footer .wrap{gap:32px}
+  .ft-top{grid-template-columns:1fr}
+  .ft-text{grid-row:auto}
+  .ft-social a{width:46px;height:46px}
+}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+@media(min-width:720px){.modal{align-items:center;padding:24px}}
+.sheet{width:100%;max-width:620px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line-2);border-radius:24px 24px 0 0;padding:26px 20px 24px;position:relative;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:720px){.sheet{border-radius:24px;padding:32px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:10px;background:var(--bg-3);border:0;cursor:pointer;font-size:1.25rem;color:var(--text-2);z-index:2}
+#mBody .signal{padding-right:48px}
+.file-head{text-align:center;padding:6px 0 4px}
+.file-head .signal{margin:0 34px 22px 0}
+.file-head .mnum{font-weight:600;font-size:1.0625rem}
+.file-head h3{font-size:clamp(1.6rem,6vw,2.4rem);margin:8px 0 10px}
+.file-head .sub{font-weight:300;font-size:1.0625rem;color:var(--text-2)}
+.file-head .obj{width:min(280px,70%);aspect-ratio:1;margin:12px auto 0;display:grid;place-items:center}
+.file-head .obj img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
+.file-head .badge{margin:6px 0 4px}
+.file-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 20px}
+.tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:var(--bg-3);color:var(--muted)}
+.tag.on{background:rgba(255,163,26,.14);color:var(--amber)}
+.brief{color:var(--text-2);margin-bottom:16px;font-weight:300}
+.req{font-size:.875rem;color:var(--muted);background:var(--bg-2);border-left:3px solid var(--orange);padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:20px}
+.form{display:grid;gap:14px}
+label.lbl{font-size:.8125rem;color:var(--muted);display:block;margin-bottom:6px}
+input[type=text],input[type=email],textarea,select{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--radius);color:var(--text);padding:14px 16px;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,19,.2)}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--muted);cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--orange);width:18px;height:18px;flex:none}
+.wish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.wish-opt{position:relative;display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-2);cursor:pointer;font-size:.8125rem;line-height:1.2;transition:border-color .2s,background .2s}
+.wish-opt input{position:absolute;opacity:0;pointer-events:none}
+.wish-opt svg{width:28px;height:28px;flex:none}
+.wish-opt .t{font-family:var(--mono);font-size:.6875rem;color:var(--dim);display:block;margin-top:2px}
+.wish-opt.sel{border-color:var(--orange);background:rgba(255,106,19,.1);box-shadow:0 0 14px rgba(255,90,0,.2)}
+.wish-opt.dis{opacity:.4;cursor:not-allowed}
+.counter-note{font-family:var(--mono);font-size:.75rem;color:var(--amber)}
+.err{color:#ff5a5a;font-size:.8125rem;min-height:1em}
+.drop{border:1px dashed rgba(255,163,26,.45);border-radius:var(--radius);padding:20px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg-2);font-size:.875rem}
+.drop.has{border-style:solid;border-color:var(--crt-dim);color:var(--text)}
+.status-done{display:flex;gap:12px;align-items:center;background:#0d1f14;border:1px solid var(--crt-dim);padding:14px;border-radius:12px;color:var(--text-2);font-size:.9375rem}
+.pc-preview{display:block;width:100%;max-width:400px;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.pc-themes{display:flex;gap:8px;justify-content:center}
+.pc-theme{width:44px;height:44px;border-radius:10px;border:2px solid var(--line-2);cursor:pointer}
+.pc-theme.sel{border-color:var(--orange);box-shadow:var(--glow)}
+.pc-phrases{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{border:1px solid var(--line-2);background:var(--bg-2);color:var(--text-2);border-radius:999px;padding:8px 12px;font-size:.8125rem;cursor:pointer;text-align:left}
+.pc-chip.sel{border-color:var(--orange);color:#fff;background:rgba(255,106,19,.12)}
+
+/* reveal */
+.reveal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:
+  radial-gradient(600px 400px at 15% 30%,rgba(31,143,78,.28),transparent 65%),
+  radial-gradient(600px 400px at 85% 75%,rgba(227,38,47,.26),transparent 65%),#0c0c0c}
+.reveal.show{display:grid;overflow-y:auto}
+.reveal-inner{text-align:center;padding:24px;width:min(560px,100%)}
+.reveal .signal{margin-bottom:34px}
+.decrypt{font-family:var(--mono);font-size:.8125rem;letter-spacing:.18em;color:var(--muted);margin-bottom:22px}
+.reveal .badge{transform:scale(.2) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.reveal.stamped .badge{transform:none;opacity:1}
+.scramble{font-family:var(--display);font-weight:900;font-size:clamp(3.5rem,16vw,6rem);line-height:1;color:var(--amber);text-shadow:var(--glow);height:1.1em}
+.reveal.stamped .scramble{display:none}
+.reveal .done-line{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,5vw,2rem);margin-top:26px;opacity:0;transition:opacity .4s .15s}
+.reveal .total{margin-top:14px;color:var(--muted);font-size:.9375rem;opacity:0;transition:opacity .4s .3s}
+.reveal .btn{margin-top:24px;opacity:0;transition:opacity .4s .5s}
+.reveal.stamped .done-line,.reveal.stamped .total,.reveal.stamped .btn{opacity:1}
+.flake{position:fixed;top:-20px;z-index:61;pointer-events:none;color:#fff;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--bg-3);border:1px solid var(--line-2);padding:12px 18px;border-radius:12px;font-size:.875rem;z-index:70;transition:transform .35s;max-width:calc(100% - 32px)}
+.toast:not(.show){visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P73QKXS4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="preview-bar" id="previewBar" hidden></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://coinhold.io" aria-label="Coinhold">
+      <img src="assets/coinhold-logo.svg" alt="Coinhold" width="165" height="32">
+    </a>
+    <div class="top-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <div class="chip" id="agentChip" hidden><b id="chipNum">0</b><span id="chipWord"></span></div>
+      <a class="btn btn-primary btn-sm" href="#calendar" id="headerCta" data-i18n="join"></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="santa-bg"><img src="assets/santa-bg.jpg" alt=""></div>
+  <div class="cover"><img src="assets/cover.jpg" alt="Be Your Own Santa" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="copy">
+      <div class="signal" style="max-width:360px"><div class="segs" id="heroSignal"></div><span class="lbl" id="heroSignalLbl"></span></div>
+      <h1 data-i18n="hero_kicker"></h1>
+      <p class="lede" data-i18n="hero_lede"></p>
+      <div class="ctas">
+        <button class="btn btn-primary" data-open-day="1" data-i18n="join"></button>
+        <a class="btn btn-ghost" href="#prizes" data-i18n="see_gifts"></a>
+      </div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+<!-- HOW -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="how_eyebrow"></span>
+      <h2 class="display" data-i18n="how_h2"></h2>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="block" id="dashboard" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="dash_eyebrow"></span>
+      <h2 class="display" data-i18n="dash_h2"></h2>
+    </div>
+    <div class="dash">
+      <div class="card dossier">
+        <div class="signal"><div class="segs" id="dashSignal"></div><span class="lbl" id="dashSignalLbl"></span></div>
+        <div class="row-top">
+          <div><span class="eyebrow" data-i18n="balance"></span><div class="big-codes"><span id="dashCodes">0</span> <small>/ 30</small></div></div>
+        </div>
+        <div class="agent-id" id="agentId"></div>
+        <p class="muted" style="font-size:.75rem;margin-top:14px" data-i18n="provisional"></p>
+      </div>
+      <div class="card" id="progressCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="block" id="calendar" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="cal_eyebrow"></span>
+      <h2 class="display" data-i18n="cal_h2"></h2>
+      <p class="muted" data-i18n="cal_sub"></p>
+    </div>
+    <div class="calendar" id="doors"></div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section class="block" id="prizes" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="prizes_eyebrow"></span>
+      <h2 class="display" data-i18n="prizes_h2"></h2>
+      <p class="muted" data-i18n="prizes_sub"></p>
+    </div>
+    <div class="prizes" id="prizeGrid"></div>
+    <p class="disclaimer" data-i18n="disclaimer"></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="faq_eyebrow"></span><h2 class="display">FAQ</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="ft-logo" href="https://coinhold.io" target="_blank" rel="noopener" aria-label="Coinhold">
+        <img src="assets/coinhold-logo.svg" alt="Coinhold" width="165" height="32">
+        <span>Wallet by EMCD</span>
+      </a>
+      <div class="ft-text">
+        <p data-i18n="ft_about"></p>
+        <p data-i18n="ft_risk"></p>
+      </div>
+      <div class="ft-social">
+        <a id="ftTg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.6 3.4c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.8-.6-1.4-1.3-1.1Z"/><path d="m7.4 14 11-7.6-8.2 9"/></svg></a>
+        <a id="ftX" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 2.5h3.07l-6.7 7.66L22 21.5h-6.17l-4.83-6.32-5.53 6.32H2.4l7.17-8.2L2 2.5h6.33l4.37 5.78L17.75 2.5Zm-1.08 17.15h1.7L7.4 4.25H5.58l11.09 15.4Z"/></svg></a>
+        <a id="ftIg" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy" data-i18n="ft_copy"></div>
+      <nav class="ft-links">
+        <a id="tncLink" href="#" target="_blank" rel="noopener" data-i18n="ft_campaign_terms"></a>
+      </nav>
+      <div class="ft-contact"><span data-i18n="ft_contact"></span> <a id="ftMail" href="#"></a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mission modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="close" id="mClose" aria-label="Close">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- Codes reveal -->
+<div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-live="assertive">
+  <div class="reveal-inner">
+    <div class="signal"><div class="segs" id="rvSignal"></div><span class="lbl" id="rvSignalLbl"></span></div>
+    <div class="decrypt" id="rvLabel"></div>
+    <div class="scramble" id="rvNum">00</div>
+    <div class="badge lg" id="rvBadge"><b></b><span></span></div>
+    <div class="done-line" data-i18n="mission_complete"></div>
+    <div class="total" id="rvTotal"></div>
+    <div><button class="btn btn-primary" id="rvClose" data-i18n="back_hq"></button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — fill these in before launch
+   ============================================================ */
+const CONFIG = {
+  // Database: Supabase project URL and its public "anon" key (safe to publish: it can only call
+  // register / record_mission / restore_progress and upload screenshots — see supabase/setup.sql)
+  // Google Form that stores entries in the Google Sheet (created by CreateForm.gs → paste FORM_CONFIG here)
+  FORM: {"action": "https://docs.google.com/forms/d/e/1FAIpQLScwrp_j58629SUMY71lWeCsXsR02BoR8TWHHmPeL7TevfKWMQ/formResponse", "fields": {"type": "entry.665605562", "email": "entry.181438540", "agent_id": "entry.733685738", "day": "entry.802349133", "mission": "entry.1463856190", "codes": "entry.708754631", "wishlist": "entry.361316937", "details": "entry.705504239", "link": "entry.1435631662", "language": "entry.775895108", "first_utm": "entry.1020707434", "last_utm": "entry.993075435", "page": "entry.408080405"}},
+  SUPABASE_URL: "",
+  SUPABASE_KEY: "",
+  SHEET_ENDPOINT: "",   // legacy: own server endpoint, e.g. "/api"; leave empty when Supabase is set
+  TNC_URL: "assets/terms.pdf",           // Terms and Conditions v1.1 (PDF). Swap for a hosted URL if you publish it elsewhere.
+  LINKS: {
+    // Website links get UTM tags (see CONFIG.UTM); app links are AppsFlyer OneLinks and are used as-is
+    card:        "https://coinhold.io/cards/all-cards",                      // Mission 02 — website
+    cardApp:     "https://emcd.onelink.me/FCtc/secretsantacardapply",        // Mission 02 — app
+    grow:        "https://coinhold.io/deposits/",                            // Mission 04 — website
+    growApp:     "https://emcd.onelink.me/FCtc/secretsantagrowcoinhold",     // Mission 04 — app
+    autoearn:    "https://coinhold.io/deposits/",                            // Mission 05 — website
+    autoearnApp: "https://emcd.onelink.me/FCtc/secretsantagrowcoinhold",     // Mission 05 — app
+    hidden:   "https://coinhold.io/",   // homepage with the hidden gift
+    telegram: "https://t.me/coinhold_wallet",
+    x:        "https://x.com/coinhold_wallet",
+    instagram:"https://www.instagram.com/emcd_global/",
+    support:    "support@emcd.io"
+  },
+  // Added to website links in Missions 02, 04, 05; utm_content is set per mission (mission02_card, mission04_grow, mission05_autoearn)
+  UTM: { utm_source: "advent_calendar", utm_medium: "landing", utm_campaign: "secret_santa_2026" },
+  ASSETS: "assets/",                    // folder with cover.jpg, mission-01.jpg …
+  CAMPAIGN_URL: location.href.split("?")[0].split("#")[0],
+  START_UTC: Date.UTC(2026, 11, 15, 0, 0, 0),   // Dec 15 00:00 UTC
+  END_UTC:   Date.UTC(2026, 11, 25, 0, 0, 0),   // Dec 25 00:00 UTC (exclusive)
+  // sha-256 of accepted hidden-gift answers (uppercase) so the answer isn't in the source.
+  // Case, spaces, punctuation and Cyrillic look-alike letters are ignored: jingle, Jingle, J I N G L E, джингл all pass.
+  HIDDEN_HASHES: ["ea7623d3e0e2c65ed49806a0df44be123469436d4f57c35f7b4dbb07bd82d52b", "47f2e0f5362a43f7b6c3556d4efb19ad70c593a11cdb8f6b23d428f151179582"],   // JINGLE, ДЖИНГЛ
+  MAX_UPLOAD_MB: 5
+};
+
+/* ============================================================
+   TRANSLATIONS — EN / RU
+   ============================================================ */
+const I18N = {
+en: {
+  doc_title: "Be Your Own Santa — Coinhold Advent Calendar",
+  doc_desc: "Santa's offline. Complete 10 missions, collect Secret Codes and unlock gift draws.",
+  join: "Join the Mission", see_gifts: "See the gifts",
+  signal_lost: "SIGNAL LOST", signal_caught: "SIGNAL CAUGHT", signal: "SIGNAL {p}%",
+  hero_kicker: "Santa's behind<br>on deliveries",
+  hero_h1: "Be your own <em>Secret Santa</em>",
+  hero_lede: "Now he's offline.<br>Time to be your own Secret Santa",
+  santa_off: "SANTA: OFFLINE",
+  cams: ["NORTH POLE HQ","CAM 01 · KITCHEN","CAM 02 · OFFICE","CAM 03 · TERMINAL","CAM 04 · NO SIGNAL"],
+  live: "LIVE", lost: "SIGNAL LOST",
+  cd_pre: "MISSION BRIEFING STARTS IN · UTC", cd_live: "MISSIONS CLOSE IN · UTC",
+  cd_closed: "The operation is closed. Winners are announced December 28, 2026.",
+  cd_units: ["days","hrs","min","sec"],
+  how_eyebrow: "Briefing", how_h2: "How it works",
+  steps: [
+    ["01","Join and pick 3 gifts","Use your Coinhold account email and choose up to three gifts. Your wishlist locks once you submit."],
+    ["02","10 missions, open at once","All missions open on Dec 15 at 00:00 UTC. Do them all in one day or at your own pace until Dec 24, 23:59 UTC."],
+    ["03","Hit the Code target","Each gift has a Code target. Reach it and you're in that gift's draw. Codes aren't spent, so one total can unlock several draws."]
+  ],
+  dash_eyebrow: "Agent dossier", dash_h2: "Your Secret Codes", balance: "Code balance",
+  not_enlisted: "Agent not enlisted", agent_id: "AGENT ID",
+  provisional: "Codes stay provisional until we verify your missions after Dec 24.",
+  wl_tracker: "Wishlist tracker", wl_locked: "Wishlist tracker · locked",
+  wl_empty_h: "No wishlist on file yet",
+  wl_empty_p: "Complete Mission 01 to enlist, pick up to three gifts and see how many Codes you need for each draw.",
+  restore: "Restore progress",
+  more: "{n} MORE", draw_unlocked: "DRAW<br>UNLOCKED ✓",
+  not_won: "Reaching a target qualifies you for that gift's draw. It doesn't mean you've won.",
+  cal_eyebrow: "Mission calendar · Dec 15–24", cal_h2: "10 missions. 30 Codes.",
+  cal_sub: "Each mission awards Codes once. Every cleared mission boosts the signal by 10%.",
+  mission: "Mission {n}", opens: "OPENS {date}", open_now: "OPEN TILL DEC 24", classified: "Classified", cleared: "CLEARED", new_intel: "NEW INTEL",
+  prizes_eyebrow: "Gift catalog · 10 gifts · 10 winners", prizes_h2: "What Santa left behind",
+  prizes_sub: "Illustrative prize lineup. Final models may vary. One prize per participant.",
+  on_wishlist: "ON WISHLIST", target: "TARGET: {n} CODES",
+  disclaimer: "Organized by EMCD FINTECH CORP. Not sponsored, endorsed by or affiliated with Apple, Sony Interactive Entertainment, the LEGO Group, Warner Bros. Discovery, Marshall Group, Levoit, FUJIFILM, Tinggly, X, Telegram or Meta. Trademarks belong to their owners. If the Active Card Top-Up winner doesn't have an Active Card, $100 is credited to their Coinhold account instead.",
+  faq_eyebrow: "Field manual",
+  faq: [
+    ["Which email should I use?","Use the same email as your Coinhold account so we can verify your missions."],
+    ["Can I join late?","Yes. All missions stay open through December 24, 23:59 UTC, so you can do them all in one day."],
+    ["What are Secret Codes?","They're campaign points. We count them to check which prize draws you can enter, so you don't need to enter them anywhere. They have no cash or crypto value and can't be transferred."],
+    ["Who can take part?","Anyone 18+ (or the age of majority where you live) with a Coinhold account, KYC completed where required, in an eligible country. One profile per person."],
+    ["Does reaching a Code target mean I've won?","No. It qualifies you for that gift's draw, as long as the gift is on your wishlist and we've verified your Codes."],
+    ["Can I change my wishlist?","No, it locks when you register."],
+    ["I switched phones. How do I see my Codes?","Tap \"Restore progress\" and enter the email you enlisted with."],
+    ["Can I take part without opening a card or Grow position?","Yes. You can collect up to 14 Codes without them, enough for draws with a target of 14 or lower."],
+    ["Can I combine Grow positions to reach $150?","No, you need at least $150 in one Fixed Grow position."],
+    ["I already use AutoEarn. Does it count?","Yes, if your monthly contribution is at least $50 and AutoEarn stays on through December 24, 23:59 UTC."],
+    ["Can I delete my post?","Please keep it public until December 28 so we can verify it."],
+    ["How will I know if I've won?","We'll email winners on December 28. Reply within 7 days to claim your prize. We'll never ask for your password, private keys, recovery phrase or 2FA code."],
+    ["Can I get cash instead?","No."]
+  ],
+  tnc: "Terms and Conditions",
+  ft_about: "Coinhold by EMCD is a financial crypto app that allows you to manage digital assets like regular money. The Advent Calendar 2026 campaign runs December 15–24, 2026 (UTC). Winners announced December 28, 2026. Prizes are not sponsored by their brands.",
+  ft_risk: "Digital currency products involve risks, including market volatility and potential loss of funds. Availability depends on your country and eligibility.",
+  ft_copy: "EMCD 2026 © All rights reserved", ft_campaign_terms: "Terms and Conditions", ft_contact: "Contact us:",
+  st_active: "STATUS: ACTIVE", st_cleared: "STATUS: CLEARED", closes: "OPEN UNTIL DEC 24 · 23:59 UTC",
+  requirements: "Requirements.",
+  done_msg: "Mission cleared. +{n} {codes} in your balance.", done_pending: "Mission cleared. +{n} {codes} in your balance, pending verification.",
+  email_label: "Coinhold account email", email_ph: "agent@example.com",
+  wl_label: "Wishlist — choose up to 3 gifts",
+  tnc_accept: "I accept the <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">campaign Terms and Conditions</a>, confirm I'm 18+ with one profile per person, and understand my wishlist locks once I submit.",
+  restore_link: "Already enlisted on another device? Restore progress",
+  did_it: "I've done it — claim Codes", on_web: "Open on the website", in_app: "Open in the app",
+  verify_note: "We check this against your Coinhold account ({email}). Codes that don't match our records won't count.",
+  hidden_label: "What did you find?", hidden_ph: "Enter the word on the tag", report: "Report Back",
+  pc_to: "To", pc_from: "From", share: "Share",
+  pc_to_ph: "Agent Mom", pc_from_ph: "Agent Me",
+  pc_phrase: "Pick a line or write your own", pc_top: "Top line", pc_bottom: "Bottom line",
+  pc_phrases: [["Santa's offline, but I believe in you","Merry Xmas"],["Believe in yourself","and in Santa"],["Santa's offline","I've got this"],["Naughty or nice?","Classified"],["Dear Santa","I'll handle it myself"],["Mission:","Merry Christmas"]],
+  share_cal: "Share the Calendar", post_x: "Post on X ↗",
+  post_link: "Link to your post (optional)",
+  upload_hint: "Tap to upload a screenshot (PNG/JPG, up to {mb} MB)",
+  network: "Network", handle_label: "Your username / handle", handle_ph: "@agent_name",
+  wish_label: "Your Christmas wish", wish_ph: "If I could make one wish come true…",
+  transmitting: "Transmitting…",
+  rs_eyebrow: "Agent recovery", rs_title: "Restore progress",
+  rs_brief: "Enter your email and Agent ID to load your wishlist and Codes on this device. Your Agent ID is shown in the Secret Codes panel on the device you enlisted from.",
+  rs_id_label: "Agent ID", post_link_req: "Link to your post", e_link: "Paste the link to your post, starting with https://", e_id: "Enter your Agent ID, for example SANTA-AB12CD3.", e_rate: "Too many attempts. Try again later.",
+  rs_label: "Email you enlisted with", rs_searching: "Searching the files…", rs_join: "Not enlisted yet? Join the Mission",
+  welcome_back: "Welcome back, agent. {n} {codes} restored.",
+  already_enlisted: "This email is already enlisted. Restore your progress with your Agent ID.",
+  e_email: "Enter a valid email address.", e_wishlist: "Pick at least one gift for your wishlist.",
+  e_tnc: "Accept the Terms and Conditions to continue.", e_hidden: "That intel doesn't match. Keep searching, agent.",
+  e_image: "Upload an image file.", e_big: "That file is over {mb} MB.", e_shot: "Upload a screenshot of your published post.",
+  e_handle: "Enter the username or handle you used.", e_wish: "Tell us your wish first.",
+  e_network: "Transmission failed. Check your connection and try again.", e_generic: "Something went wrong. Try again.",
+  e_not_found: "No agent found with this email and Agent ID.", e_closed: "The campaign has closed.", e_not_started: "Missions open on December 15, 00:00 UTC.",
+  e_not_registered: "Complete Mission 01 first.", e_file: "We couldn't save the screenshot. Try a smaller image.",
+  e_no_sheet: "Restore needs the Google Sheet to be connected (CONFIG.SHEET_ENDPOINT).",
+  t_locked_pre: "Classified until {date}, 00:00 UTC.", t_closed: "The operation has closed.",
+  t_locked: "Mission {d} opens {date}, 00:00 UTC.", t_enlist: "Enlist first: complete Mission 01, or restore your progress.",
+  t_copied: "Link copied. Paste it into your post.",
+  decrypting: "DECRYPTING TRANSMISSION FROM SANTA HQ…", decoded: "TRANSMISSION DECODED",
+  mission_complete: "Mission complete", back_hq: "Back to HQ",
+  rv_balance: "Balance: {b} / {max} Codes", rv_unlocked: "Draw unlocked: {names}", rv_next: "{n} more for {name}",
+  share_text: "Santa's offline. Be your own Secret Santa: complete missions in the Coinhold Advent Calendar for a chance to win gifts.",
+  x_text: "Santa's offline, so I'm my own Secret Santa this year 🎄 Completing missions in the Coinhold Advent Calendar for a chance to win gifts.",
+  pc_head: "CLASSIFIED HOLIDAY MAIL · DEC 2026", pc_stamp: "TOP SECRET",
+  pc_to_c: "TO", pc_from_c: "FROM", pc_sign: "coinhold.io · Be Your Own Santa",
+  pc_themes: ["Snow","Neon ops","Pine cover"]
+},
+ru: {
+  doc_title: "Сам себе Тайный Санта — Адвент-календарь Coinhold",
+  doc_desc: "Санта не в сети. Выполняй 10 миссий, выполняй миссии, собирай Секретные коды и участвуй в розыгрышах подарков.",
+  join: "Начать миссию", see_gifts: "Смотреть подарки",
+  signal_lost: "СИГНАЛ ПОТЕРЯН", signal_caught: "СИГНАЛ ПОЙМАН", signal: "СИГНАЛ {p}%",
+  hero_kicker: "Санта не успевает<br>с доставкой",
+  hero_h1: "Сам себе <em>Тайный Санта</em>",
+  hero_lede: "Он вышел из сети.<br>Пора стать себе Тайным Сантой",
+  santa_off: "САНТА: НЕ В СЕТИ",
+  cams: ["ШТАБ · СЕВЕРНЫЙ ПОЛЮС","КАМЕРА 01 · КУХНЯ","КАМЕРА 02 · КАБИНЕТ","КАМЕРА 03 · ТЕРМИНАЛ","КАМЕРА 04 · НЕТ СИГНАЛА"],
+  live: "В ЭФИРЕ", lost: "СИГНАЛ ПОТЕРЯН",
+  cd_pre: "ДО НАЧАЛА ОПЕРАЦИИ · UTC", cd_live: "ДО ЗАВЕРШЕНИЯ МИССИЙ · UTC",
+  cd_closed: "Операция завершена. Победителей объявим 28 декабря 2026 года.",
+  cd_units: ["дн","ч","мин","сек"],
+  how_eyebrow: "Брифинг", how_h2: "Как это работает",
+  steps: [
+    ["01","Вступи и выбери 3 подарка","Укажи почту от аккаунта Coinhold и выбери до трёх подарков. После отправки вишлист изменить нельзя."],
+    ["02","10 миссий сразу","Все миссии открываются 15 декабря в 00:00 UTC. Выполни их за один день или в своём темпе до 24 декабря, 23:59 UTC."],
+    ["03","Набери нужное число кодов","У каждого подарка есть порог кодов. Набери его — и ты в розыгрыше. Коды не тратятся, поэтому один баланс открывает сразу несколько розыгрышей."]
+  ],
+  dash_eyebrow: "Досье агента", dash_h2: "Твои Секретные коды", balance: "Баланс кодов",
+  not_enlisted: "Агент не зарегистрирован", agent_id: "ID АГЕНТА",
+  provisional: "Коды предварительные: мы проверим выполнение миссий после 24 декабря.",
+  wl_tracker: "Вишлист", wl_locked: "Вишлист · зафиксирован",
+  wl_empty_h: "Вишлиста пока нет",
+  wl_empty_p: "Выполни Миссию 01, выбери до трёх подарков и смотри, сколько кодов осталось до каждого розыгрыша.",
+  restore: "Восстановить прогресс",
+  more: "ЕЩЁ {n}", draw_unlocked: "РОЗЫГРЫШ<br>ОТКРЫТ ✓",
+  not_won: "Набранный порог даёт право участвовать в розыгрыше подарка, но ещё не означает победу.",
+  cal_eyebrow: "Календарь миссий · 15–24 декабря", cal_h2: "10 миссий. 30 кодов.",
+  cal_sub: "Коды за каждую миссию начисляются один раз. Каждая выполненная миссия усиливает сигнал на 10%.",
+  mission: "Миссия {n}", opens: "ОТКРОЕТСЯ {date}", open_now: "ДО 24 ДЕКАБРЯ", classified: "Засекречено", cleared: "ВЫПОЛНЕНО", new_intel: "НОВОЕ ЗАДАНИЕ",
+  prizes_eyebrow: "Каталог · 10 подарков · 10 победителей", prizes_h2: "Что оставил Санта",
+  prizes_sub: "Состав призов ориентировочный, модели могут отличаться. Один приз на участника.",
+  on_wishlist: "В ВИШЛИСТЕ", target: "ПОРОГ: {n} {codes}",
+  disclaimer: "Организатор — EMCD FINTECH CORP. Розыгрыш не спонсируется, не одобрен и не связан с Apple, Sony Interactive Entertainment, the LEGO Group, Warner Bros. Discovery, Marshall Group, Levoit, FUJIFILM, Tinggly, X, Telegram и Meta. Товарные знаки принадлежат их владельцам. Если у победителя приза «Пополнение Active Card» нет Active Card, мы зачислим $100 на его аккаунт Coinhold.",
+  faq_eyebrow: "Инструкция агента",
+  faq: [
+    ["Какую почту указывать?","Ту же, что и в аккаунте Coinhold, — так мы сможем проверить выполнение миссий."],
+    ["Можно присоединиться позже?","Да. Все миссии доступны до 24 декабря, 23:59 UTC, так что их можно выполнить хоть за один день."],
+    ["Что такое Секретные коды?","Это баллы кампании. По ним мы определяем, в каких розыгрышах ты участвуешь, поэтому вводить их никуда не нужно. Они не имеют денежной или криптовалютной ценности и не передаются."],
+    ["Кто может участвовать?","Все от 18 лет (или с возраста совершеннолетия в твоей стране), у кого есть аккаунт Coinhold, пройден KYC, если он требуется, и кто живёт в разрешённой стране. Один профиль на человека."],
+    ["Если я набрал порог, я выиграл?","Нет. Это даёт право участвовать в розыгрыше подарка, если он есть в твоём вишлисте и мы подтвердили твои коды."],
+    ["Можно изменить вишлист?","Нет, он фиксируется при регистрации."],
+    ["Я сменил телефон. Как увидеть свои коды?","Нажми «Восстановить прогресс» и введи почту, с которой регистрировался."],
+    ["Можно участвовать без карты и позиции Grow?","Да. Без них можно набрать до 14 кодов — этого хватит для розыгрышей с порогом до 14."],
+    ["Можно объединить несколько позиций Grow, чтобы набрать $150?","Нет, нужно минимум $150 в одной позиции Fixed Grow."],
+    ["У меня уже включён AutoEarn. Он засчитается?","Да, если ежемесячный взнос не меньше $50 и AutoEarn остаётся включённым до 24 декабря, 23:59 UTC."],
+    ["Можно удалить пост?","Пожалуйста, оставь его открытым до 28 декабря, чтобы мы успели его проверить."],
+    ["Как я узнаю, что выиграл?","Мы напишем победителям на почту 28 декабря. Ответь в течение 7 дней, чтобы получить приз. Мы никогда не просим пароль, приватные ключи, seed-фразу или код 2FA."],
+    ["Можно получить деньги вместо приза?","Нет."]
+  ],
+  tnc: "Правила акции (на английском)",
+  ft_about: "Coinhold от EMCD — финансовое криптоприложение, в котором цифровыми активами можно управлять как обычными деньгами. Адвент-календарь 2026 проходит 15–24 декабря 2026 года (UTC). Победителей объявим 28 декабря 2026 года. Призы не спонсируются их брендами.",
+  ft_risk: "Продукты с цифровыми валютами связаны с рисками, включая волатильность рынка и возможную потерю средств. Доступность зависит от вашей страны и соответствия условиям.",
+  ft_copy: "EMCD 2026 © Все права защищены", ft_campaign_terms: "Правила акции", ft_contact: "Связаться с нами:",
+  st_active: "СТАТУС: АКТИВНА", st_cleared: "СТАТУС: ВЫПОЛНЕНА", closes: "ДОСТУПНА ДО 24 ДЕК · 23:59 UTC",
+  requirements: "Условия.",
+  done_msg: "Миссия выполнена. +{n} {codes} на твоём балансе.", done_pending: "Миссия выполнена. +{n} {codes} на твоём балансе, ждут проверки.",
+  email_label: "Почта от аккаунта Coinhold", email_ph: "agent@example.com",
+  wl_label: "Вишлист — выбери до 3 подарков",
+  tnc_accept: "Я принимаю <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">правила акции</a> (на английском), подтверждаю, что мне есть 18 лет и у меня один профиль, и понимаю, что после отправки вишлист изменить нельзя.",
+  restore_link: "Уже участвуешь с другого устройства? Восстановить прогресс",
+  did_it: "Готово — получить коды", on_web: "Открыть на сайте", in_app: "Открыть в приложении",
+  verify_note: "Мы сверим это с твоим аккаунтом Coinhold ({email}). Коды за миссии, которые не подтвердятся, не засчитаются.",
+  hidden_label: "Что ты нашёл?", hidden_ph: "Введи слово с бирки", report: "Отправить донесение",
+  pc_to: "Кому", pc_from: "От кого", share: "Поделиться",
+  pc_to_ph: "Агент Мама", pc_from_ph: "Агент Я",
+  pc_phrase: "Выбери фразу или напиши свою", pc_top: "Верхняя строка", pc_bottom: "Нижняя строка",
+  pc_phrases: [["Санта не в сети, но я верю в тебя","С праздником"],["Верь в себя","и в Деда Мороза"],["Санта не в сети","я сам себе Санта"],["Плохо себя вёл?","Засекречено"],["Дорогой Санта","я сам разберусь"],["Миссия:","С Новым годом"]],
+  share_cal: "Поделиться календарём", post_x: "Опубликовать в X ↗",
+  post_link: "Ссылка на пост (необязательно)",
+  upload_hint: "Нажми, чтобы загрузить скриншот (PNG/JPG, до {mb} МБ)",
+  network: "Соцсеть", handle_label: "Твой ник / имя пользователя", handle_ph: "@agent_name",
+  wish_label: "Твоё рождественское желание", wish_ph: "Если бы я мог исполнить одно желание…",
+  transmitting: "Передаём…",
+  rs_eyebrow: "Восстановление агента", rs_title: "Восстановить прогресс",
+  rs_brief: "Введи почту и ID агента, чтобы загрузить вишлист и коды на это устройство. ID агента указан в блоке «Твои секретные коды» на устройстве, где ты регистрировался.",
+  rs_id_label: "ID агента", post_link_req: "Ссылка на твой пост", e_link: "Вставь ссылку на пост, начиная с https://", e_id: "Введи ID агента, например SANTA-AB12CD3.", e_rate: "Слишком много попыток. Попробуй позже.",
+  rs_label: "Почта, указанная при регистрации", rs_searching: "Ищем в архиве…", rs_join: "Ещё не участвуешь? Начать миссию",
+  welcome_back: "С возвращением, агент. Восстановлено: {n} {codes}.",
+  already_enlisted: "Эта почта уже участвует. Восстанови прогресс по ID агента.",
+  e_email: "Введи корректную почту.", e_wishlist: "Выбери хотя бы один подарок.",
+  e_tnc: "Прими правила акции, чтобы продолжить.", e_hidden: "Данные не совпадают. Продолжай поиски, агент.",
+  e_image: "Загрузи изображение.", e_big: "Файл больше {mb} МБ.", e_shot: "Загрузи скриншот опубликованного поста.",
+  e_handle: "Укажи ник, с которого подписался.", e_wish: "Сначала напиши желание.",
+  e_network: "Связь прервалась. Проверь интернет и попробуй ещё раз.", e_generic: "Что-то пошло не так. Попробуй ещё раз.",
+  e_not_found: "Агент с такой почтой и ID не найден.", e_closed: "Кампания завершена.", e_not_started: "Миссии откроются 15 декабря в 00:00 UTC.",
+  e_not_registered: "Сначала выполни Миссию 01.", e_file: "Не удалось сохранить скриншот. Попробуй файл поменьше.",
+  e_no_sheet: "Для восстановления нужно подключить Google Таблицу (CONFIG.SHEET_ENDPOINT).",
+  t_locked_pre: "Засекречено до {date}, 00:00 UTC.", t_closed: "Операция завершена.",
+  t_locked: "Миссия {d} откроется {date}, 00:00 UTC.", t_enlist: "Сначала выполни Миссию 01 или восстанови прогресс.",
+  t_copied: "Ссылка скопирована. Вставь её в пост.",
+  decrypting: "РАСШИФРОВКА СООБЩЕНИЯ ИЗ ШТАБА САНТЫ…", decoded: "СООБЩЕНИЕ РАСШИФРОВАНО",
+  mission_complete: "Миссия выполнена", back_hq: "Вернуться в штаб",
+  rv_balance: "Баланс: {b} / {max}", rv_unlocked: "Открыт розыгрыш: {names}", rv_next: "Ещё {n} {codes} до: {name}",
+  share_text: "Санта не в сети. Стань сам себе Тайным Сантой: выполняй миссии в Адвент-календаре Coinhold и участвуй в розыгрыше подарков.",
+  x_text: "Санта не в сети, так что в этом году я сам себе Тайный Санта 🎄 Выполняю миссии в Адвент-календаре Coinhold и участвую в розыгрыше подарков.",
+  pc_head: "СЕКРЕТНАЯ ПРАЗДНИЧНАЯ ПОЧТА · ДЕК 2026", pc_stamp: "СЕКРЕТНО",
+  pc_to_c: "КОМУ", pc_from_c: "ОТ", pc_sign: "coinhold.io · Сам себе Тайный Санта",
+  pc_themes: ["Снег","Неоновая операция","Еловое прикрытие"]
+}};
+
+/* ============================================================
+   DATA
+   ============================================================ */
+const A = "#ffb31f"; // icon stroke
+const ICONS = {
+  console:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16h20a8 8 0 0 1 8 8v6a5 5 0 0 1-9 3l-3-4H18l-3 4a5 5 0 0 1-9-3v-6a8 8 0 0 1 8-8z"/><path d="M15 22v6M12 25h6"/><circle cx="32" cy="23" r="1.5" fill="${A}"/><circle cx="35" cy="27" r="1.5" fill="${A}"/></svg>`,
+  buds:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10a6 6 0 0 1 6 6v4a6 6 0 0 1-4 5.6V38a2 2 0 0 1-4 0V25.6"/><path d="M34 10a6 6 0 0 0-6 6v4a6 6 0 0 0 4 5.6V38a2 2 0 0 0 4 0V25.6"/></svg>`,
+  watch:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="22" height="22" rx="6"/><path d="M17 13l2-7h10l2 7M17 35l2 7h10l2-7M24 19v5l3 3"/></svg>`,
+  ticket:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z"/><path d="M30 14v20" stroke-dasharray="3 3"/><path d="M14 22h10M14 27h7"/></svg>`,
+  speaker:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="22" rx="6"/><circle cx="17" cy="25" r="5"/><circle cx="31" cy="25" r="5"/><path d="M20 10h8"/></svg>`,
+  castle:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V22l4-6 4 6v20M32 42V22l4-6 4 6v20M16 42V28h16v14M20 42v-6a4 4 0 0 1 8 0v6M6 42h36M18 28v-4h2v2h2v-2h4v2h2v-2h2v4"/></svg>`,
+  card:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 29h8"/><circle cx="34" cy="29" r="2.5"/></svg>`,
+  camera:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="7"/><circle cx="24" cy="26" r="7"/><circle cx="24" cy="26" r="2.5"/><path d="M14 16h4M33 15v1"/></svg>`,
+  mist:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h20l-2-22H16z"/><path d="M18 20v-4a6 6 0 0 1 12 0v4M20 6c0 2 2 2 2 4M26 4c0 2 2 2 2 4"/><path d="M19 32h10"/></svg>`,
+  brick:`<svg viewBox="0 0 48 48" fill="none" stroke="${A}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h32v16H8z"/><rect x="12" y="16" width="8" height="6" rx="1.5"/><rect x="28" y="16" width="8" height="6" rx="1.5"/><path d="M8 30h32"/></svg>`
+};
+// Green CRT glyphs for missions that don't have a 3D creative yet
+const G = "#4dff8f";
+const CRT = {
+  review:`<svg viewBox="0 0 48 48" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="square"><path d="M6 8h36v24H20l-8 8v-8H6z"/><path d="M24 13l2.6 5.2 5.4.6-4 3.8 1 5.4-5-2.8-5 2.8 1-5.4-4-3.8 5.4-.6z" fill="${G}" stroke="none"/></svg>`,
+  follow:`<svg viewBox="0 0 48 48" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="square"><path d="M24 22l-8 20M24 22l8 20M18 36h12"/><circle cx="24" cy="18" r="3" fill="${G}"/><path d="M15 9a12 12 0 0 0 0 18M33 9a12 12 0 0 1 0 18M10 4a19 19 0 0 0 0 28M38 4a19 19 0 0 1 0 28"/></svg>`,
+  wish:`<svg viewBox="0 0 48 48" fill="none" stroke="${G}" stroke-width="3"><path d="M24 4l5.6 12 13 1.4-9.8 8.8 2.8 12.8L24 32.4 12.4 39l2.8-12.8L5.4 17.4l13-1.4z" fill="rgba(77,255,143,.25)"/></svg>`
+};
+
+// Sorted by Code target (draw order: highest first). The sheet always gets the EN name.
+const PRIZES = [
+  {id:"ps5",      target:27, icon:"console", en:"PlayStation® 5 Console, 1 TB",  ru:"Игровая консоль PlayStation® 5, 1 ТБ"},
+  {id:"airpods",  target:23, icon:"buds",    en:"Apple AirPods Pro 3",            ru:"Apple AirPods Pro 3"},
+  {id:"watch",    target:22, icon:"watch",   en:"Apple Watch SE 3",               ru:"Apple Watch SE 3"},
+  {id:"tinggly",  target:18, icon:"ticket",  en:"Tinggly Gift Card ($200)",       ru:"Подарочный сертификат Tinggly ($200)"},
+  {id:"marshall", target:17, icon:"speaker", en:"Marshall Emberton III speaker",  ru:"Колонка Marshall Emberton III"},
+  {id:"hogwarts", target:16, icon:"castle",  en:"LEGO® Harry Potter™ Hogwarts™ Castle and Grounds set (76419)", ru:"Набор LEGO® Harry Potter™ Hogwarts™ Castle and Grounds (76419)"},
+  {id:"topup",    target:12, icon:"card",    en:"Active Card Top-Up ($100)",      ru:"Пополнение Active Card ($100)"},
+  {id:"instax",   target:10, icon:"camera",  en:"Fujifilm INSTAX mini 12™ Gift Bundle", ru:"Подарочный набор Fujifilm INSTAX mini 12™"},
+  {id:"levoit",   target:9,  icon:"mist",    en:"Levoit Classic 300S Smart Humidifier", ru:"Умный увлажнитель Levoit Classic 300S"},
+  {id:"dobby",    target:6,  icon:"brick",   en:"LEGO® Harry Potter™ Dobby™ the House-Elf set (76421)", ru:"Набор LEGO® Harry Potter™ Dobby™ the House-Elf (76421)"}
+];
+
+// title/sub follow the mission creatives; brief/req follow the GTM
+const MISSIONS = [
+  {day:1, codes:2, kind:"register", img:"mission-01.jpg",
+   en:{title:"Join HQ", sub:"Sign up and pick 3 gifts for your wishlist", cta:"Join the Mission",
+     brief:"Santa's offline. Your first assignment just came in. Leave your contact details and pick up to three gifts for your wishlist to collect your first Secret Codes.",
+     req:"Use the same email as your Coinhold account. Your wishlist locks once you submit, so choose carefully."},
+   ru:{title:"Вступи в штаб", sub:"Оставь email и собери вишлист из 3 подарков", cta:"Начать миссию",
+     brief:"Санта не в сети. Тебе пришло первое задание. Оставь контакты и выбери до трёх подарков в вишлист — и получи первые Секретные коды.",
+     req:"Укажи ту же почту, что и в аккаунте Coinhold. После отправки вишлист изменить нельзя, так что выбирай внимательно."}},
+  {day:2, codes:5, kind:"product", link:"card", img:"mission-02.jpg",
+   en:{title:"Holiday-ready card", sub:"Open a new Active Payment Card or renew yours", cta:"Open or Renew a Card",
+     brief:"Agent, holiday shopping requires the right gear. Activate a new Active Card or renew the one you have.",
+     req:"New cards must be opened and activated Dec 15, 00:00 – Dec 24, 23:59 UTC. Cards activated before Dec 15 count if the subscription is renewed in that period. Early renewal counts."},
+   ru:{title:"Карта к празднику", sub:"Открой новую Active Payment Card или продли текущую", cta:"Открыть или продлить карту",
+     brief:"Агент, для праздничных покупок нужна правильная экипировка. Активируй новую Active Card или продли текущую.",
+     req:"Новую карту нужно открыть и активировать с 15 декабря, 00:00 до 24 декабря, 23:59 UTC. Карты, активированные до 15 декабря, засчитываются, если подписка продлена в этот период. Досрочное продление тоже считается."}},
+  {day:3, codes:1, kind:"hidden", link:"hidden", img:"mission-03.jpg",
+   en:{title:"Find the hidden gift", sub:"It's hiding on coinhold.io", cta:"Search Coinhold.io",
+     brief:"Agent, your next assignment is in. A gift is hiding somewhere on Coinhold.io. Track it down, then report back here and enter what you found.",
+     req:"Look for a hidden word on the Christmas banner on the coinhold.io main page. Enter the word on its tag."},
+   ru:{title:"Найди подарок", sub:"Он спрятан на coinhold.io", cta:"Искать на Coinhold.io",
+     brief:"Агент, новое задание. Где-то на Coinhold.io спрятан подарок. Найди его, вернись сюда и введи то, что нашёл.",
+     req:"Найди спрятанное слово на рождественском баннере на главной странице coinhold.io. Введи слово с его бирки."}},
+  {day:4, codes:6, kind:"product", link:"grow", img:"mission-04.jpg",
+   en:{title:"Plan your holiday budget", sub:"Open Grow from $150 for 90+ days", cta:"Open Grow",
+     brief:"Give your Christmas budget a plan that lasts beyond the holidays. Open and fund a Fixed Grow position.",
+     req:"One Fixed Grow position with at least $150 or equivalent, for a minimum term of 90 days, opened and funded between Dec 15, 00:00 and Dec 24, 23:59 UTC."},
+   ru:{title:"План для бюджета", sub:"Открой Grow от $150 на 90 дней и больше", cta:"Открыть Grow",
+     brief:"Дай праздничному бюджету план, который сработает и после праздников. Открой и пополни позицию Fixed Grow.",
+     req:"Одна позиция Fixed Grow от $150 или эквивалента на срок от 90 дней, открытая и пополненная с 15 декабря, 00:00 до 24 декабря, 23:59 UTC."}},
+  {day:5, codes:5, kind:"product", link:"autoearn", img:"mission-05.jpg",
+   en:{title:"Switch on autopilot", sub:"AutoEarn on Grow from $50 a month", cta:"Set Up AutoEarn",
+     brief:"Put your savings routine on autopilot and enjoy the holidays. Turn on AutoEarn for a Fixed Grow position.",
+     req:"By Dec 24, 23:59 UTC, have AutoEarn on for any Fixed Grow position with a monthly contribution of at least $50 or equivalent. Existing setups count."},
+   ru:{title:"Включи автопилот", sub:"AutoEarn на Grow от $50 в месяц", cta:"Настроить AutoEarn",
+     brief:"Пусть накопления растут сами, пока ты отдыхаешь. Включи AutoEarn для позиции Fixed Grow.",
+     req:"До 24 декабря, 23:59 UTC у тебя должен быть включён AutoEarn для любой позиции Fixed Grow с ежемесячным взносом от $50 или эквивалента. Уже настроенный AutoEarn тоже считается."}},
+  {day:6, codes:2, kind:"postcard", img:"mission-06.jpg",
+   en:{title:"Postcard from HQ", sub:"Make your own postcard on the campaign page", cta:"Download My Postcard",
+     brief:"Agent, you've got holiday mail to send. Design a Christmas postcard and give it your own twist.",
+     req:"Create and download your postcard. Sharing is optional."},
+   ru:{title:"Открытка из штаба", sub:"Создай свою открытку на странице акции", cta:"Скачать открытку",
+     brief:"Агент, пора отправлять праздничную почту. Создай рождественскую открытку со своим штрихом.",
+     req:"Создай и скачай открытку. Делиться ей необязательно."}},
+  {day:7, codes:3, kind:"upload", share:true, img:"mission-07.jpg",
+   en:{title:"Spread the word", sub:"Post about the Advent Calendar", cta:"Upload Screenshot",
+     brief:"Agent, this mission is cleared for sharing. Let your friends know the Coinhold Advent Calendar is open.",
+     req:"Publish a public post that mentions the Coinhold Advent Calendar and its giveaway, disclosing the incentive where required. Upload a screenshot and keep the post public through Dec 28."},
+   ru:{title:"Передай по рации", sub:"Расскажи о календаре в соцсетях", cta:"Загрузить скриншот",
+     brief:"Агент, эта миссия разрешена к огласке. Расскажи друзьям, что Адвент-календарь Coinhold открыт.",
+     req:"Опубликуй открытый пост с упоминанием Адвент-календаря Coinhold и розыгрыша, указав, что участвуешь в акции, если этого требуют правила. Загрузи скриншот и не удаляй пост до 28 декабря."}},
+  {day:8, codes:3, kind:"upload", crt:"review",
+   en:{title:"Field report", sub:"Review Coinhold on X or Threads", cta:"Upload Screenshot",
+     brief:"Agent, it's time for your field report. Share your experience with Coinhold on X or Threads. What worked for you? What could we do better?",
+     req:"Publish an honest post and say you're getting giveaway Codes for it. Positive, negative and neutral reviews count equally. Upload a screenshot and keep the post public through Dec 28."},
+   ru:{title:"Полевой отчёт", sub:"Оставь отзыв о Coinhold в X или Threads", cta:"Загрузить скриншот",
+     brief:"Агент, время для полевого отчёта. Поделись опытом использования Coinhold в X или Threads. Что понравилось? Что можно улучшить?",
+     req:"Опубликуй честный пост и укажи, что получаешь за него коды розыгрыша. Положительные, отрицательные и нейтральные отзывы засчитываются одинаково. Загрузи скриншот и не удаляй пост до 28 декабря."}},
+  {day:9, codes:1, kind:"follow", crt:"follow",
+   en:{title:"Stay on the line", sub:"Follow Coinhold on Telegram or X", cta:"Submit Handle",
+     brief:"Agent, let's keep a line open. Follow Coinhold for our next update.",
+     req:"Join Coinhold's Telegram channel or follow Coinhold on X, then submit the username or handle you used."},
+   ru:{title:"Оставайся на связи", sub:"Подпишись на Coinhold в Telegram или X", cta:"Отправить ник",
+     brief:"Агент, давай оставаться на связи. Подпишись на Coinhold, чтобы не пропустить новости.",
+     req:"Вступи в Telegram-канал Coinhold или подпишись на Coinhold в X, затем укажи ник, с которого подписался."}},
+  {day:10, codes:2, kind:"wish", crt:"wish",
+   en:{title:"Make a wish", sub:"Tell us your biggest Christmas wish", cta:"Submit My Wish",
+     brief:"One last assignment before we sign off. If you could make one Christmas wish come true, what would it be?",
+     req:"Tell us your biggest Christmas wish."},
+   ru:{title:"Загадай желание", sub:"Расскажи о самом большом желании", cta:"Отправить желание",
+     brief:"Последнее задание перед завершением связи. Если бы ты мог исполнить одно рождественское желание, что бы это было?",
+     req:"Расскажи о своём самом большом рождественском желании."}}
+];
+const MAX_CODES = MISSIONS.reduce((s,m)=>s+m.codes,0);
+
+/* ============================================================
+   STATE (local cache; the Google Sheet is the record of truth)
+   ============================================================ */
+const KEY = "coinhold_advent_2026";
+const params = new URLSearchParams(location.search);
+const PREVIEW = params.has("preview");
+let state = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {} }catch(e){ return {} } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)) }catch(e){} }
+state.done = state.done || {};
+(function attribution(){
+  const utm = {}; ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(params.get(k)) utm[k]=params.get(k) });
+  if(Object.keys(utm).length){ if(!state.firstTouch) state.firstTouch = utm; state.lastTouch = utm; save(); }
+})();
+const codes = () => MISSIONS.reduce((s,m)=> s + (state.done[m.day] ? m.codes : 0), 0);
+const cleared = () => MISSIONS.filter(m=>state.done[m.day]).length;
+
+/* ============================================================
+   LANGUAGE — ?lang=ru|en, then saved choice, then browser language
+   ============================================================ */
+let LANG = (()=>{
+  const q=(params.get("lang")||"").toLowerCase(); if(q==="ru"||q==="en") return q;
+  try{ const s=localStorage.getItem(KEY+"_lang"); if(s==="ru"||s==="en") return s; }catch(e){}
+  return /^(ru|be|uk|kk)\b/i.test(navigator.language||"") ? "ru" : "en";
+})();
+function t(key, vars){
+  let s = (I18N[LANG][key] ?? I18N.en[key] ?? key);
+  if(vars && typeof s==="string") s = s.replace(/\{(\w+)\}/g,(m,k)=> vars[k]!==undefined ? vars[k] : m);
+  return s;
+}
+// "Code" plural: EN 1 Code / 2 Codes; RU 1 код / 2 кода / 5 кодов
+function codesWord(n, upper){
+  let w;
+  if(LANG==="ru"){ const a=n%10, b=n%100; w = (a===1&&b!==11) ? "код" : (a>=2&&a<=4&&(b<12||b>14)) ? "кода" : "кодов"; }
+  else w = n===1 ? "Code" : "Codes";
+  return upper ? w.toUpperCase() : w;
+}
+const L = obj => obj[LANG] || obj.en;
+const pName = p => p[LANG] || p.en;
+const pad = n => String(n).padStart(2,"0");
+function setLang(l){
+  LANG = l; try{ localStorage.setItem(KEY+"_lang", l); }catch(e){}
+  const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+  const open = $("#modal").classList.contains("show") ? currentModal : null;
+  applyStatic(); renderAll(); renderCountdown();
+  if(open === "restore") openRestore($("#rsEmail") ? $("#rsEmail").value : "");
+  else if(open) openDay(open);
+}
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.title = t("doc_title");
+  document.querySelector('meta[name=description]').setAttribute("content", t("doc_desc"));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll(".lang-switch button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
+  $("#steps").innerHTML = t("steps").map(s=>`<div class="step"><span class="n">${s[0]}</span><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("");
+  $("#faqList").innerHTML = t("faq").map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+}
+
+/* ============================================================
+   TIME
+   ============================================================ */
+const now = () => PREVIEW && /^\d+$/.test(params.get("preview")||"")
+  ? CONFIG.START_UTC + (Number(params.get("preview"))-1)*864e5 + 36e5   // ?preview=N simulates day N
+  : Date.now();
+const unlockAt = d => CONFIG.START_UTC;   // all 10 missions open together on Dec 15, 00:00 UTC
+function phase(){ const x=now(); return x < CONFIG.START_UTC ? "pre" : x >= CONFIG.END_UTC ? "closed" : "live"; }
+function isUnlocked(d){ if(PREVIEW && !/^\d+$/.test(params.get("preview")||"")) return true; return phase()==="live" && now() >= unlockAt(d); }
+function currentDay(){ const x=now(); if(x<CONFIG.START_UTC||x>=CONFIG.END_UTC) return 0; return Math.floor((x-CONFIG.START_UTC)/864e5)+1; }
+const fmtDate = d => new Date(unlockAt(d)).toLocaleDateString(LANG==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).replace(".","");
+
+/* ============================================================
+   NETWORK → Google Sheet
+   ============================================================ */
+async function send(payload){
+  const body = { ...payload, ts:new Date().toISOString(), lang:LANG, page:CONFIG.CAMPAIGN_URL,
+    firstTouch: state.firstTouch||null, lastTouch: state.lastTouch||null, ua: navigator.userAgent };
+  if(FORM_MODE) return sendForm(body);
+  if(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) return sendSupabase(body);
+  if(!CONFIG.SHEET_ENDPOINT){ console.info("[offline] would send →", body); return {ok:true, offline:true}; }
+  try{
+    // text/plain keeps this a "simple" request (no CORS preflight) — Apps Script reads e.postData.contents
+    const r = await fetch(CONFIG.SHEET_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+    return await r.json();
+  }catch(err){
+    console.error(err); return {ok:false, error:"network"};
+  }
+}
+// Google Form: write-only, the answer can't be read back (no-cors), so a sent request counts as saved
+const FORM_MODE = !!(CONFIG.FORM && CONFIG.FORM.action);
+async function sendForm(body){
+  const F=CONFIG.FORM.fields, fd=new URLSearchParams();
+  const put=(k,v)=>{ if(F[k] && v!=null && v!=="") fd.append(F[k], String(v).slice(0,2000)); };
+  const details = body.answer || body.wish || (body.handle ? `${body.network}: ${body.handle}` : "") || (body.postcard ? JSON.stringify(body.postcard) : "");
+  put("type", body.type); put("email", body.email); put("agent_id", body.agentId); put("day", body.day);
+  put("mission", body.mission || (body.type==="register" ? "Join the HQ" : "")); put("codes", body.codes);
+  put("wishlist", (body.wishlistNames||[]).join(" | ")); put("details", details); put("link", body.link);
+  put("language", body.lang); put("first_utm", body.firstTouch ? JSON.stringify(body.firstTouch) : "");
+  put("last_utm", body.lastTouch ? JSON.stringify(body.lastTouch) : ""); put("page", body.page);
+  try{
+    await fetch(CONFIG.FORM.action, {method:"POST", mode:"no-cors", body:fd});
+    return body.type==="register" ? {ok:true, codes:2, agentId:body.agentId} : {ok:true, codes:body.codes};
+  }catch(err){ console.error(err); return {ok:false, error:"network"}; }
+}
+// Supabase: three database functions + a private bucket for screenshots
+async function sendSupabase(body){
+  const base=CONFIG.SUPABASE_URL.replace(/\/+$/,""), key=CONFIG.SUPABASE_KEY;
+  const hdr = extra => ({ apikey:key, ...(key.startsWith("eyJ") ? {Authorization:"Bearer "+key} : {}), ...extra });
+  const rpc = async (fn, p) => { const r = await fetch(`${base}/rest/v1/rpc/${fn}`, {method:"POST", headers:hdr({"Content-Type":"application/json"}), body:JSON.stringify({p})});
+    if(!r.ok){ console.error(fn, r.status, await r.text().catch(()=>"")); return {ok:false, error:r.status===429?"rate":"server"}; } return r.json(); };
+  try{
+    if(body.type==="register") return await rpc("register", body);
+    if(body.type==="restore")  return await rpc("restore_progress", {email:body.email, agentId:body.agentId});
+    if(body.type==="mission"){
+      const p = {...body}; delete p.file;
+      if(body.file && body.file.base64){
+        const ext = ({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/heic":"heic","image/heif":"heif"})[body.file.mimeType] || "jpg";
+        const name = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("")) + "." + ext;
+        const bytes = Uint8Array.from(atob(body.file.base64), c=>c.charCodeAt(0));
+        const up = await fetch(`${base}/storage/v1/object/proofs/${name}`, {method:"POST", headers:hdr({"Content-Type":body.file.mimeType||"image/jpeg","x-upsert":"false"}), body:bytes});
+        if(!up.ok){ console.error("upload", up.status, await up.text().catch(()=>"")); return {ok:false, error:"file"}; }
+        p.screenshot = name;
+      }
+      return await rpc("record_mission", p);
+    }
+    return {ok:false, error:"type"};
+  }catch(err){ console.error(err); return {ok:false, error:"network"}; }
+}
+const errText = r => (r && r.error && I18N.en["e_"+r.error]) ? t("e_"+r.error) : t("e_generic");
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sigLbl = (el, n, idle) => { el.textContent = n>=10 ? t("signal_caught") : idle ? t("signal_lost") : t("signal",{p:n*10}); el.classList.toggle("caught", n>=10); };
+const IS_TOUCH = matchMedia("(pointer:coarse)").matches;   // phones/tablets: show the app button first
+function webLink(m){ try{ const u=new URL(CONFIG.LINKS[m.link]);
+  Object.entries(CONFIG.UTM||{}).forEach(([k,v])=>u.searchParams.set(k,v));
+  u.searchParams.set("utm_content", "mission"+pad(m.day)+"_"+m.link); return u.toString(); }catch(e){ return CONFIG.LINKS[m.link]; } }
+const segs = n => Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+const badge = (n, cls="") => `<span class="badge ${cls}"><b>+${n}</b><span>${codesWord(n,true)}</span></span>`;
+const objArt = m => m.img
+  ? `<img src="${CONFIG.ASSETS}${m.img}" alt="" loading="lazy">`
+  : `<div class="device"><div class="crt">${CRT[m.crt]}</div></div>`;
+
+function renderCountdown(){
+  const ph = phase(); const el = $("#countdown");
+  if(ph==="closed"){ el.innerHTML = `<div class="cd-label">${t("cd_closed")}</div>`; return; }
+  const target = ph==="pre" ? CONFIG.START_UTC : CONFIG.END_UTC;
+  const ms = Math.max(0, target - now());
+  const v=[Math.floor(ms/864e5), Math.floor(ms%864e5/36e5), Math.floor(ms%36e5/6e4), Math.floor(ms%6e4/1e3)];
+  const u=t("cd_units");
+  el.innerHTML = `<div class="cd-label">${ph==="pre"?t("cd_pre"):t("cd_live")}</div>` + v.map((x,i)=>`<div class="cd-box"><b>${pad(x)}</b><span>${u[i]}</span></div>`).join("");
+}
+
+function renderDoors(){
+  const today = currentDay();
+  $("#doors").innerHTML = MISSIONS.map(m=>{
+    const unlocked = isUnlocked(m.day), done = !!state.done[m.day], tx = L(m);
+    const cls = done?"done":unlocked?"open":"locked";
+    return `<button class="door ${cls} " data-day="${m.day}" data-new="${t("new_intel")}" ${unlocked?"":'aria-disabled="true"'} aria-label="${esc(t("mission",{n:pad(m.day)}))}">
+      <span class="mnum">${t("mission",{n:pad(m.day)})}</span>
+      <span class="when">${unlocked?t("open_now"):t("opens",{date:fmtDate(m.day).toUpperCase()})}</span>
+      <div class="obj">${objArt(m)}</div>
+      ${!unlocked?`<span class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${t("classified").toUpperCase()}</span>`:""}
+      <span class="title">${unlocked?esc(tx.title):"• • • • •"}</span>
+      <span class="sub">${unlocked?esc(tx.sub):""}</span>
+      ${done?`<span class="cleared">✓ ${t("cleared")}</span>`:badge(m.codes)}
+    </button>`;
+  }).join("");
+}
+
+function renderPrizes(){
+  const wl = state.wishlist||[];
+  $("#prizeGrid").innerHTML = PRIZES.map(p=>`<div class="prize">
+    ${wl.includes(p.id)?`<span class="pin">${t("on_wishlist")}</span>`:""}
+    <div class="art">${ICONS[p.icon]}</div>
+    <h3>${esc(pName(p))}</h3>
+    <div class="target">${t("target",{n:p.target, codes:codesWord(p.target,true)})}</div>
+  </div>`).join("");
+}
+
+function renderDash(){
+  const c = codes(), n = cleared();
+  $("#dashCodes").textContent = c;
+  $("#chipNum").textContent = c; $("#chipWord").textContent = codesWord(c,true);
+  $("#agentChip").hidden = !state.email; $("#headerCta").hidden = !!state.email;
+  $("#agentId").textContent = state.email ? `${t("agent_id")} · ${state.agentId}` : t("not_enlisted");
+  $("#dashSignal").innerHTML = segs(n); sigLbl($("#dashSignalLbl"), n);
+  $("#heroSignal").innerHTML = segs(n || 1); sigLbl($("#heroSignalLbl"), n, true);
+  const card = $("#progressCard");
+  if(!state.email){
+    card.innerHTML = `<div class="empty-dash"><span class="eyebrow">${t("wl_tracker")}</span><h3 class="display" style="font-size:1.5rem">${t("wl_empty_h")}</h3><p class="muted" style="font-weight:300">${t("wl_empty_p")}</p><div class="row"><button class="btn btn-primary" data-open-day="1">${t("join")}</button><button class="btn btn-ghost" data-restore>${t("restore")}</button></div></div>`;
+    return;
+  }
+  const items = PRIZES.filter(p=>(state.wishlist||[]).includes(p.id));
+  card.innerHTML = `<span class="eyebrow">${t("wl_locked")}</span>
+    <div class="prog-list" style="margin-top:18px">${items.map(p=>{
+      const pct = Math.min(100, c/p.target*100), left = Math.max(0,p.target-c);
+      return `<div class="prog"><div class="ico">${ICONS[p.icon]}</div>
+        <div><div style="font-weight:600;font-size:.9375rem;line-height:1.25">${esc(pName(p))}</div><div class="bar"><span style="width:${pct}%"></span></div></div>
+        <div class="state ${left?"":"ok"}">${left?`${t("more",{n:left})}<br><span style="color:var(--dim)">${c}/${p.target}</span>`:t("draw_unlocked")}</div></div>`;
+    }).join("")}</div>
+    <p class="muted" style="font-size:.8125rem;margin-top:18px;font-weight:300">${t("not_won")}</p>`;
+}
+
+function renderAll(){ renderDoors(); renderPrizes(); renderDash(); }
+
+/* ============================================================
+   MISSION MODAL
+   ============================================================ */
+let pendingFile = null, currentModal = null;
+function showModal(){ $("#modal").classList.add("show"); document.body.style.overflow="hidden"; }
+function openDay(day){
+  const m = MISSIONS.find(x=>x.day===day), tx = L(m);
+  if(!isUnlocked(day)){ toast(phase()==="pre" ? t("t_locked_pre",{date:fmtDate(day)}) : phase()==="closed" ? t("t_closed") : t("t_locked",{d:pad(day),date:fmtDate(day)})); return; }
+  if(day!==1 && !state.email){ toast(t("t_enlist")); openDay(1); return; }
+  pendingFile = null; currentModal = day;
+  const done = !!state.done[day];
+  const body = done
+    ? `<div class="status-done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4dff8f" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>${t(m.kind==="product"||m.kind==="upload"?"done_pending":"done_msg",{n:m.codes,codes:codesWord(m.codes)})}</span></div>`
+    : missionForm(m);
+  $("#mBody").innerHTML = `
+    <div class="file-head">
+      <div class="signal"><div class="segs">${segs(day)}</div><span class="lbl">${t("signal",{p:day*10})}</span></div>
+      <div class="mnum">${t("mission",{n:pad(day)})}</div>
+      <h3 id="mTitle" class="display">${esc(tx.title)}</h3>
+      <p class="sub">${esc(tx.sub)}</p>
+      <div class="obj">${objArt(m)}</div>
+      ${badge(m.codes)}
+    </div>
+    <div class="file-meta"><span class="tag ${done?"":"on"}">${done?t("st_cleared"):t("st_active")}</span><span class="tag">${t("closes")}</span></div>
+    <p class="brief">${esc(tx.brief)}</p>
+    <div class="req"><b style="color:var(--text)">${t("requirements")}</b> ${esc(tx.req)}</div>
+    ${body}`;
+  $("#modal .sheet").scrollTop = 0;
+  showModal();
+  wireForm(m);
+}
+function closeModal(){ $("#modal").classList.remove("show"); document.body.style.overflow=""; currentModal = null; }
+
+function missionForm(m){
+  const tx = L(m), errEl = `<div class="err" id="fErr"></div>`;
+  switch(m.kind){
+    case "register": return `<form class="form" id="f">
+      <div><label class="lbl" for="fEmail">${t("email_label")}</label><input type="email" id="fEmail" required autocomplete="email" placeholder="${t("email_ph")}"></div>
+      <div><label class="lbl">${t("wl_label")} <span class="counter-note" id="wlCount">0/3</span></label>
+        <div class="wish-grid">${PRIZES.map(p=>`<label class="wish-opt" data-id="${p.id}"><input type="checkbox" value="${p.id}">${ICONS[p.icon]}<span>${esc(pName(p))}<span class="t">${p.target} ${codesWord(p.target,true)}</span></span></label>`).join("")}</div></div>
+      <label class="check"><input type="checkbox" id="fTnc" required><span>${t("tnc_accept",{url:CONFIG.TNC_URL})}</span></label>
+      ${errEl}<button class="btn btn-primary" type="submit">${tx.cta}</button>
+      <button type="button" class="link-btn" data-restore>${t("restore_link")}</button></form>`;
+    case "product": {
+      const web=`<a class="btn btn-ghost" href="${esc(webLink(m))}" target="_blank" rel="noopener">${t("on_web")} ↗</a>`;
+      const app=CONFIG.LINKS[m.link+"App"] ? `<a class="btn btn-ghost" href="${esc(CONFIG.LINKS[m.link+"App"])}" target="_blank" rel="noopener">${t("in_app")} ↗</a>` : "";
+      return `<div class="form">
+      <div class="row link-row">${IS_TOUCH ? app+web : web+app}</div>
+      ${errEl}<button class="btn btn-primary" id="fDone">${t("did_it")}</button>
+      <p class="muted" style="font-size:.75rem">${t("verify_note",{email:esc(state.email)})}</p></div>`; }
+    case "hidden": return `<form class="form" id="f">
+      <a class="btn btn-ghost" href="${CONFIG.LINKS.hidden}" target="_blank" rel="noopener">${tx.cta} ↗</a>
+      <div><label class="lbl" for="fAns">${t("hidden_label")}</label><input type="text" id="fAns" required autocomplete="off" placeholder="${t("hidden_ph")}"></div>
+      ${errEl}<button class="btn btn-primary" type="submit">${t("report")}</button></form>`;
+    case "postcard": return `<div class="form">
+      <canvas id="pc" width="1080" height="1350" class="pc-preview"></canvas>
+      <div class="pc-themes" id="pcThemes">${PC_THEMES.map((th,i)=>`<button type="button" class="pc-theme ${i?"":"sel"}" data-i="${i}" style="background:${th.swatch}" aria-label="${t("pc_themes")[i]}" title="${t("pc_themes")[i]}"></button>`).join("")}</div>
+      <div><label class="lbl">${t("pc_phrase")}</label><div class="pc-phrases" id="pcPhrases">${t("pc_phrases").map((p,i)=>`<button type="button" class="pc-chip" data-i="${i}">${esc(p[0])} / ${esc(p[1])}</button>`).join("")}</div></div>
+      <div class="row"><div style="flex:1;min-width:140px"><label class="lbl" for="pcTop">${t("pc_top")}</label><input type="text" id="pcTop" maxlength="48"></div>
+      <div style="flex:1;min-width:140px"><label class="lbl" for="pcBottom">${t("pc_bottom")}</label><input type="text" id="pcBottom" maxlength="48"></div></div>
+      <div class="row"><div style="flex:1;min-width:140px"><label class="lbl" for="pcTo">${t("pc_to")}</label><input type="text" id="pcTo" maxlength="20" placeholder="${t("pc_to_ph")}"></div>
+      <div style="flex:1;min-width:140px"><label class="lbl" for="pcFrom">${t("pc_from")}</label><input type="text" id="pcFrom" maxlength="20" placeholder="${t("pc_from_ph")}"></div></div>
+      ${errEl}<div class="row"><button class="btn btn-primary" id="pcDl">${tx.cta}</button><button class="btn btn-ghost" id="pcShare" type="button">${t("share")}</button></div></div>`;
+    case "upload": return `<form class="form" id="f">
+      ${m.share?`<div class="row"><button type="button" class="btn btn-ghost" id="shareBtn">${t("share_cal")}</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(t("x_text"))}&url=${encodeURIComponent(CONFIG.CAMPAIGN_URL)}">${t("post_x")}</a></div>`:""}
+      <div><label class="lbl" for="fLink">${FORM_MODE ? t("post_link_req") : t("post_link")}</label><input type="url" id="fLink" ${FORM_MODE?"required":""} placeholder="https://"></div>
+      ${FORM_MODE ? "" : `<label class="drop" id="drop"><input type="file" id="fFile" accept="image/*" hidden><span id="dropTxt">${t("upload_hint",{mb:CONFIG.MAX_UPLOAD_MB})}</span></label>`}
+      ${errEl}<button class="btn btn-primary" type="submit">${tx.cta}</button></form>`;
+    case "follow": return `<form class="form" id="f">
+      <div class="row"><a class="btn btn-ghost" href="${CONFIG.LINKS.telegram}" target="_blank" rel="noopener">Telegram ↗</a><a class="btn btn-ghost" href="${CONFIG.LINKS.x}" target="_blank" rel="noopener">X ↗</a></div>
+      <div><label class="lbl" for="fNet">${t("network")}</label><select id="fNet"><option value="telegram">Telegram</option><option value="x">X</option></select></div>
+      <div><label class="lbl" for="fHandle">${t("handle_label")}</label><input type="text" id="fHandle" required placeholder="${t("handle_ph")}"></div>
+      ${errEl}<button class="btn btn-primary" type="submit">${tx.cta}</button></form>`;
+    case "wish": return `<form class="form" id="f">
+      <div><label class="lbl" for="fWish">${t("wish_label")}</label><textarea id="fWish" required maxlength="500" placeholder="${t("wish_ph")}"></textarea></div>
+      ${errEl}<button class="btn btn-primary" type="submit">${tx.cta}</button></form>`;
+  }
+}
+
+function setBusy(btn, on, label){ if(!btn) return; btn.disabled = on; if(on){ btn.dataset.l = btn.textContent; btn.textContent = label||t("transmitting"); } else if(btn.dataset.l) btn.textContent = btn.dataset.l; }
+const fErr = s => { const e=$("#fErr"); if(e) e.textContent = s||""; };
+
+// Events for Google Tag Manager — no email or other personal data
+function track(event, data){ try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event}, data||{})); }catch(e){} }
+document.addEventListener("click", e=>{ const a=e.target.closest(".link-row a"); if(!a) return;
+  track("advent_product_click", {link_type: /onelink\.me/.test(a.href) ? "app" : "website", link_url: a.href.split("?")[0], mission_day: Number((currentModal||"").toString().replace(/\D/g,""))||null}); });
+async function complete(m, payload, btn){
+  setBusy(btn, true);
+  const res = await send({type: "mission", day:m.day, mission:m.en.title, codes:m.codes, email:state.email, agentId:state.agentId, ...payload});
+  setBusy(btn, false);
+  if(!res || (res.ok===false && res.error!=="duplicate")){ fErr(res && res.error==="network" ? t("e_network") : errText(res)); return false; }
+  const before = codes(), beforeN = cleared();
+  state.done[m.day] = new Date().toISOString(); save();
+  track("advent_mission_complete", {mission_day: m.day, mission_codes: m.codes, missions_done: cleared(), language: LANG});
+  if(cleared()>=10) track("advent_all_missions_complete", {language: LANG});
+  closeModal(); renderAll();
+  revealCodes(m.codes, before, codes(), beforeN);
+  return true;
+}
+
+function wireForm(m){
+  if(state.done[m.day]) return;
+  const f = $("#f"), submitBtn = () => f.querySelector("button[type=submit]");
+  if(m.kind==="register"){
+    const opts=[...document.querySelectorAll(".wish-opt")];
+    const sync=()=>{ const sel=opts.filter(o=>o.querySelector("input").checked); opts.forEach(o=>{ const c=o.querySelector("input").checked; o.classList.toggle("sel",c); o.classList.toggle("dis",!c&&sel.length>=3); o.querySelector("input").disabled=!c&&sel.length>=3; }); $("#wlCount").textContent=`${sel.length}/3`; };
+    opts.forEach(o=>o.querySelector("input").addEventListener("change",sync));
+    f.addEventListener("submit", async e=>{ e.preventDefault();
+      const email=$("#fEmail").value.trim().toLowerCase(); const wl=opts.filter(o=>o.querySelector("input").checked).map(o=>o.dataset.id);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fErr(t("e_email"));
+      if(!wl.length) return fErr(t("e_wishlist"));
+      if(!$("#fTnc").checked) return fErr(t("e_tnc"));
+      const agentId = state.agentId || ("SANTA-"+Array.from(crypto.getRandomValues(new Uint8Array(7)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join(""));
+      const b=submitBtn(); setBusy(b,true);
+      const res = await send({type:"register", day:1, codes:2, email, agentId, wishlist:wl, wishlistNames:wl.map(id=>PRIZES.find(p=>p.id===id).en), tncAccepted:true});
+      setBusy(b,false);
+      if(res && res.error==="duplicate"){ toast(t("already_enlisted")); openRestore(email); return; }
+      if(!res || res.ok===false){ fErr(res && res.error==="network" ? t("e_network") : errText(res)); return; }
+      state.email=email; state.agentId=res.agentId||agentId; state.wishlist=wl;
+      const before=codes(), beforeN=cleared(); state.done[1]=new Date().toISOString(); save(); track("advent_register", {mission_day:1, wishlist_size: wl.length, wishlist: wl.join(","), language: LANG}); closeModal(); renderAll(); revealCodes(2,before,codes(),beforeN);
+    });
+  }
+  if(m.kind==="product"){ $("#fDone").addEventListener("click", e=>complete(m,{selfReported:true},e.currentTarget)); }
+  if(m.kind==="hidden"){
+    f.addEventListener("submit", async e=>{ e.preventDefault();
+      const raw=$("#fAns").value.normalize("NFKC").toUpperCase().replace(/[^A-ZА-ЯЁ]/g,"");
+      // Cyrillic letters that look Latin (keyboard left on RU layout or autocorrect): ЈІNGLЕ → JINGLE
+      const lat=raw.replace(/[АВЕКМНОРСТХІЈ]/g,c=>({А:"A",В:"B",Е:"E",К:"K",М:"M",Н:"H",О:"O",Р:"P",С:"C",Т:"T",Х:"X",І:"I",Ј:"J"}[c]));
+      const hashes=await Promise.all([raw,lat].map(sha256));
+      if(!hashes.some(h=>CONFIG.HIDDEN_HASHES.includes(h))) return fErr(t("e_hidden"));
+      const ans=raw;
+      complete(m,{answer:ans},submitBtn());
+    });
+  }
+  if(m.kind==="upload" && FORM_MODE){
+    if(m.share) $("#shareBtn").addEventListener("click", shareCampaign);
+    f.addEventListener("submit", e=>{ e.preventDefault(); const link=$("#fLink").value.trim();
+      if(!/^https?:\/\/\S+\.\S+/i.test(link)) return fErr(t("e_link"));
+      complete(m,{link}, submitBtn()); });
+  }
+  if(m.kind==="upload" && !FORM_MODE){
+    const inp=$("#fFile"), drop=$("#drop");
+    inp.addEventListener("change",async ()=>{ let file=inp.files[0]; if(!file) return;
+      // some phone pickers send no MIME type: fall back to the file extension
+      if(!(file.type.startsWith("image/") || (!file.type && /\.(png|jpe?g|webp|heic|heif|gif)$/i.test(file.name)))) return fErr(t("e_image"));
+      $("#dropTxt").textContent="…"; file = await prepareShot(file);
+      if(file.size>CONFIG.MAX_UPLOAD_MB*1048576){ $("#dropTxt").textContent=t("upload_hint",{mb:CONFIG.MAX_UPLOAD_MB}); return fErr(t("e_big",{mb:CONFIG.MAX_UPLOAD_MB})); }
+      pendingFile=file; drop.classList.add("has"); $("#dropTxt").textContent=`✓ ${inp.files[0].name}`; fErr(""); });
+    if(m.share) $("#shareBtn").addEventListener("click", shareCampaign);
+    f.addEventListener("submit", async e=>{ e.preventDefault();
+      if(!pendingFile) return fErr(t("e_shot"));
+      const b64 = await fileToBase64(pendingFile);
+      complete(m,{link:$("#fLink").value.trim(), file:{name:pendingFile.name, mimeType:pendingFile.type||"image/png", base64:b64}}, submitBtn());
+    });
+  }
+  if(m.kind==="follow"){
+    f.addEventListener("submit", e=>{ e.preventDefault(); const h=$("#fHandle").value.trim();
+      if(h.length<2) return fErr(t("e_handle"));
+      complete(m,{network:$("#fNet").value, handle:h}, submitBtn()); });
+  }
+  if(m.kind==="wish"){
+    f.addEventListener("submit", e=>{ e.preventDefault(); const w=$("#fWish").value.trim();
+      if(w.length<3) return fErr(t("e_wish"));
+      complete(m,{wish:w}, submitBtn()); });
+  }
+  if(m.kind==="postcard") initPostcard(m);
+}
+
+/* ============================================================
+   RESTORE PROGRESS — by email, loads progress from the Google Sheet
+   ============================================================ */
+function applyProgress(email, r){
+  state = { ...state, email, agentId:r.agentId||state.agentId, wishlist:r.wishlist||[], done:r.done||{}, status:r.status||{} };
+  save(); closeModal(); renderAll();
+  const n = codes();
+  toast(t("welcome_back",{n, codes:codesWord(n)}));
+  document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+}
+function openRestore(prefill){
+  currentModal = "restore";
+  $("#mBody").innerHTML = `
+    <div class="file-head">
+      <div class="signal"><div class="segs">${segs(cleared())}</div><span class="lbl">${t("signal_lost")}</span></div>
+      <div class="mnum">${t("rs_eyebrow")}</div>
+      <h3 id="mTitle" class="display">${t("rs_title")}</h3>
+      <p class="sub" style="margin-bottom:20px">${t("rs_brief")}</p>
+    </div>
+    <form class="form" id="rs">
+      <div><label class="lbl" for="rsEmail">${t("rs_label")}</label><input type="email" id="rsEmail" required autocomplete="email" value="${esc(prefill||"")}" placeholder="${t("email_ph")}"></div>
+      <div><label class="lbl" for="rsId">${t("rs_id_label")}</label><input type="text" id="rsId" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SANTA-XXXXXXX"></div>
+      <div class="err" id="rsErr"></div>
+      <button class="btn btn-primary" type="submit">${t("restore")}</button>
+      <button type="button" class="link-btn" data-open-day="1">${t("rs_join")}</button>
+    </form>`;
+  showModal();
+  const err=s=>$("#rsErr").textContent=s||"";
+  $("#rs").addEventListener("submit", async e=>{ e.preventDefault(); err("");
+    const email=$("#rsEmail").value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(t("e_email"));
+    const agentId=$("#rsId").value.trim().toUpperCase();
+    if(agentId.length<6) return err(t("e_id"));
+    if(!CONFIG.SHEET_ENDPOINT && !CONFIG.SUPABASE_URL) return err(t("e_no_sheet"));
+    const btn=$("#rs button[type=submit]"); setBusy(btn,true,t("rs_searching"));
+    const r = await send({type:"restore", email, agentId}); setBusy(btn,false);
+    if(!r || r.ok===false) return err(r && r.error==="network" ? t("e_network") : errText(r));
+    applyProgress(email, r);
+  });
+}
+
+/* ============================================================
+   CODES REVEAL — the "push the button" moment
+   ============================================================ */
+function revealCodes(n, before, after, beforeN){
+  const rv=$("#reveal"), num=$("#rvNum"), lbl=$("#rvLabel"), afterN=cleared();
+  rv.classList.remove("stamped"); rv.classList.add("show");
+  $("#rvSignal").innerHTML = segs(beforeN); sigLbl($("#rvSignalLbl"), beforeN);
+  lbl.textContent=t("decrypting");
+  $("#rvBadge b").textContent = "+"+n; $("#rvBadge span").textContent = codesWord(n,true);
+  const chars="0123456789#$%&@?";
+  let k=0; const iv=setInterval(()=>{
+    num.textContent = chars[Math.random()*chars.length|0] + chars[Math.random()*chars.length|0];
+    if(++k>22){ clearInterval(iv); lbl.textContent=t("decoded"); rv.classList.add("stamped"); snow(); countUp(before,after);
+      $("#rvSignal").innerHTML = segs(afterN); sigLbl($("#rvSignalLbl"), afterN); }
+  },55);
+  const wl = state.wishlist||[];
+  const unlocked = PRIZES.filter(p=>wl.includes(p.id) && before<p.target && after>=p.target);
+  const next = PRIZES.filter(p=>wl.includes(p.id) && after<p.target).sort((a,b)=>a.target-b.target)[0];
+  $("#rvTotal").innerHTML = t("rv_balance",{b:`<b id="rvBal" style="color:#fff">${before}</b>`, max:MAX_CODES})
+    + (unlocked.length?`<br><span style="color:var(--crt)">${t("rv_unlocked",{names:unlocked.map(p=>esc(pName(p))).join(", ")})}</span>`:"")
+    + (next?`<br>${t("rv_next",{n:next.target-after, codes:codesWord(next.target-after), name:esc(pName(next))})}`:"");
+  $("#rvClose").focus();
+}
+function countUp(a,b){ const el=$("#rvBal"); if(!el) return; let v=a; const iv=setInterval(()=>{ v++; el.textContent=v; if(v>=b) clearInterval(iv); },80); }
+function snow(){ for(let i=0;i<36;i++){ const s=document.createElement("div"); s.className="flake"; s.textContent=["❄","✦","•"][i%3];
+  s.style.left=Math.random()*100+"vw"; s.style.fontSize=(10+Math.random()*18)+"px"; s.style.opacity=.4+Math.random()*.6; s.style.animationDuration=(2.5+Math.random()*3)+"s"; s.style.animationDelay=(Math.random()*.6)+"s";
+  document.body.appendChild(s); setTimeout(()=>s.remove(),7000); } }
+
+/* ============================================================
+   POSTCARD GENERATOR (Mission 06)
+   ============================================================ */
+const PC_THEMES = [
+  {swatch:"linear-gradient(135deg,#ffffff,#e9e9e9)", bg:["#ffffff","#efefef"], ink:"#141414", accent:"#ff6a13", glow:null, snow:"rgba(0,0,0,.07)", frame:"rgba(0,0,0,.18)", halo:"rgba(255,106,19,.10)"},
+  {swatch:"linear-gradient(135deg,#111,#ff6a13)", bg:["#0e0e0e","#2a1206"], ink:"#ffffff", accent:"#ffa31a", glow:"rgba(255,106,19,.9)", snow:"rgba(255,255,255,.55)", frame:"rgba(255,255,255,.25)", halo:"rgba(255,106,19,.22)"},
+  {swatch:"linear-gradient(135deg,#04170e,#1f8f4e)", bg:["#06281a","#0f4d2e"], ink:"#ffffff", accent:"#ffb31f", glow:"rgba(255,179,31,.55)", snow:"rgba(255,255,255,.5)", frame:"rgba(255,255,255,.25)", halo:"rgba(255,179,31,.16)"}
+];
+// Original cartoon Santa (sunglasses, rock-on hand), drawn in 1080-wide design space
+function drawSanta(ctx, T){
+  const OL="#151515", RED="#e3262f", SKIN="#ffd2b0";
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  const fs=(fill,lw=8)=>{ ctx.fillStyle=fill; ctx.fill(); ctx.lineWidth=lw; ctx.strokeStyle=OL; ctx.stroke(); };
+  const circ=(x,y,r)=>{ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); };
+  const cloud=(pts,fill="#fff")=>{ ctx.fillStyle=OL; pts.forEach(([x,y,r])=>{circ(x,y,r+5);ctx.fill();}); ctx.fillStyle=fill; pts.forEach(([x,y,r])=>{circ(x,y,r);ctx.fill();}); };
+  const rr=(x,y,w,h,r)=>{ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); };
+  const tube=(pts,w)=>{ [[OL,w+14],[RED,w]].forEach(([c,lw])=>{ ctx.beginPath(); ctx.moveTo(pts[0],pts[1]); ctx.quadraticCurveTo(pts[2],pts[3],pts[4],pts[5]); ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.stroke(); }); };
+  const body=()=>{ ctx.beginPath(); ctx.moveTo(458,600); ctx.bezierCurveTo(405,700,345,880,352,972); ctx.lineTo(728,972); ctx.bezierCurveTo(735,880,675,700,622,600); ctx.closePath(); };
+  // legs + boots
+  rr(452,930,46,110,6); fs(RED); rr(582,930,46,110,6); fs(RED);
+  ctx.beginPath(); ctx.ellipse(458,1050,64,32,0,0,Math.PI*2); fs("#222");
+  ctx.beginPath(); ctx.ellipse(622,1050,64,32,0,0,Math.PI*2); fs("#222");
+  // coat, belt, buckle, fur hem
+  body(); fs(RED);
+  ctx.save(); body(); ctx.clip(); ctx.fillStyle=OL; ctx.fillRect(300,828,480,48); ctx.restore();
+  rr(508,822,66,60,6); fs(T.accent,7); ctx.fillStyle=OL; ctx.fillRect(526,840,30,24);
+  const hem=[]; for(let x=356;x<=724;x+=33) hem.push([x,972,26]); cloud(hem);
+  // arm resting on the belt
+  tube([462,640, 375,760, 455,846],64); cloud([[455,846,24]]); circ(492,852,26); fs(SKIN,7);
+  // raised arm with the rock-on hand
+  tube([622,640, 725,615, 748,470],64); cloud([[728,468,22],[752,462,24],[776,470,20]]);
+  rr(722,300,22,96,11); fs(SKIN,7); rr(772,318,22,80,11); fs(SKIN,7);
+  circ(752,408,36); fs(SKIN,7);
+  ctx.beginPath(); ctx.moveTo(740,396); ctx.lineTo(764,396); ctx.moveTo(740,412); ctx.lineTo(762,412); ctx.lineWidth=5; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(716,420,14,22,-.5,0,Math.PI*2); fs(SKIN,7);
+  // face, cheeks
+  circ(540,520,80); fs(SKIN);
+  ctx.fillStyle="rgba(240,110,110,.45)"; circ(478,548,17); ctx.fill(); circ(602,548,17); ctx.fill();
+  // beard, moustache, nose
+  cloud([[462,585,40],[618,585,40],[485,625,56],[595,625,56],[540,665,68],[495,705,46],[585,705,46],[540,748,42]]);
+  ctx.beginPath(); ctx.ellipse(508,588,42,21,-.28,0,Math.PI*2); fs("#fff",7);
+  ctx.beginPath(); ctx.ellipse(572,588,42,21,.28,0,Math.PI*2); fs("#fff",7);
+  circ(540,566,16); fs("#f39a8a",6);
+  // spy sunglasses with a neon glint
+  ctx.beginPath(); ctx.moveTo(456,500); ctx.lineTo(624,500); ctx.lineWidth=9; ctx.strokeStyle=OL; ctx.stroke();
+  rr(460,486,74,46,14); ctx.fillStyle=OL; ctx.fill(); rr(546,486,74,46,14); ctx.fill();
+  ctx.strokeStyle=T.accent; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(476,498); ctx.lineTo(490,516); ctx.moveTo(562,498); ctx.lineTo(576,516); ctx.stroke();
+  // hat, brim, pompom
+  ctx.beginPath(); ctx.moveTo(456,456); ctx.bezierCurveTo(466,330,560,286,694,318); ctx.bezierCurveTo(644,360,632,404,626,456); ctx.closePath(); fs(RED);
+  const brim=[]; for(let x=452;x<=628;x+=29) brim.push([x,458,27]); cloud(brim);
+  cloud([[704,318,30]]);
+}
+// Coinhold logo (165x32) as vector paths, so the canvas stays exportable
+const PC_LOGO = [
+  ["circle","M16.5254 -0.000976562C21.2283 -0.000976562 25.4605 2.01332 28.4072 5.22559C26.2038 8.29313 24.9062 12.0552 24.9062 16.1201C24.9063 20.1836 26.2033 23.9438 28.4053 27.0107C25.4587 30.2218 21.2273 32.2354 16.5254 32.2354C7.62301 32.2352 0.40626 25.0189 0.40625 16.1172C0.40625 7.21548 7.62301 -0.000814998 16.5254 -0.000976562Z",false],
+  ["glyph","M13.4292 9.55529C13.4486 9.49554 13.5043 9.45508 13.567 9.45508H13.7891H16.7971H23.4648C23.5632 9.45508 23.633 9.55117 23.6026 9.64487L22.8372 12.0062C22.8179 12.066 22.7622 12.1065 22.6994 12.1065H15.9963C15.9343 12.1065 15.8791 12.146 15.8591 12.2047L15.0743 14.5054C15.0422 14.5995 15.1121 14.6973 15.2114 14.6973H19.2515C19.3504 14.6973 19.4202 14.7942 19.389 14.8881L18.6031 17.2495C18.5834 17.3087 18.528 17.3487 18.4656 17.3487H11.1805C11.1805 17.3487 11.1805 17.3487 11.1805 17.3487C11.1805 17.3487 11.1805 17.3487 11.1805 17.3487H11.0395C10.9703 17.3487 10.9212 17.281 10.9426 17.2151L13.4292 9.55529Z",true],
+  ["glyph","M9.86289 19.9478C9.88276 19.8869 9.93971 19.8457 10.004 19.8457H20.14C20.2408 19.8457 20.3123 19.9438 20.281 20.0392L19.4928 22.4443C19.4728 22.505 19.4159 22.5461 19.3517 22.5461H9.21878C9.11798 22.5461 9.04653 22.4482 9.07769 22.3528L9.86289 19.9478Z",false],
+  ["#FFCC02","M27.5469 16.1187C27.5469 7.21659 34.7635 0 43.6656 0C52.5677 0 59.7843 7.21659 59.7843 16.1187C59.7843 25.0208 52.5677 32.2374 43.6656 32.2374C34.7635 32.2374 27.5469 25.0208 27.5469 16.1187Z",false],
+  ["#B26F03","M33.9922 16.1161C33.9922 10.7751 38.3219 6.44531 43.663 6.44531C49.004 6.44531 53.3337 10.7751 53.3337 16.1161C53.3337 21.4571 49.004 25.7869 43.663 25.7869C38.3219 25.7869 33.9922 21.4571 33.9922 16.1161Z",false],
+  ["#FFCC02","M43.6071 10.3125L44.0148 11.9491C44.4759 13.8006 45.9216 15.2462 47.773 15.7074L49.4096 16.115L47.773 16.5226C45.9216 16.9837 44.4759 18.4294 44.0148 20.2809L43.6071 21.9174L43.1995 20.2809C42.7384 18.4294 41.2927 16.9837 39.4412 16.5226L37.8047 16.115L39.4412 15.7074C41.2927 15.2462 42.7384 13.8006 43.1995 11.9491L43.6071 10.3125Z",false],
+  ["text","M165.085 25.1406H161.938V23.5156C161.56 24.0829 161.036 24.5298 160.365 24.8564C159.695 25.183 158.964 25.3467 158.174 25.3467C156.884 25.3467 155.775 25.0716 154.847 24.5215C153.918 23.9541 153.205 23.1628 152.706 22.1484C152.225 21.1342 151.984 19.9652 151.984 18.6416C151.984 17.3178 152.225 16.1481 152.706 15.1338C153.205 14.1195 153.91 13.3372 154.821 12.7871C155.75 12.2199 156.85 11.9365 158.122 11.9365C158.947 11.9365 159.695 12.1002 160.365 12.4268C161.036 12.7362 161.56 13.1657 161.938 13.7158V6.57227H165.085V25.1406ZM72.4434 6.88086C73.8704 6.88086 75.1688 7.14769 76.3379 7.68066C77.524 8.19643 78.4864 8.93576 79.2256 9.89844C79.9821 10.844 80.438 11.9359 80.5928 13.1738H77.0078C76.8875 12.1766 76.3977 11.368 75.5381 10.749C74.6785 10.1302 73.6384 9.82135 72.418 9.82129C71.3521 9.82129 70.4063 10.0616 69.5811 10.543C68.7559 11.0243 68.1025 11.7463 67.6211 12.709C67.1569 13.6546 66.9248 14.7895 66.9248 16.1133C66.9248 17.4371 67.1569 18.572 67.6211 19.5176C68.1025 20.4632 68.7558 21.1768 69.5811 21.6582C70.4063 22.1395 71.3521 22.3799 72.418 22.3799C73.6555 22.3798 74.704 22.0708 75.5635 21.4521C76.4402 20.8333 76.9565 20.0336 77.1113 19.0537H80.5156C80.3952 20.2915 79.974 21.3918 79.252 22.3545C78.5299 23.3 77.5758 24.0393 76.3896 24.5723C75.2205 25.0881 73.9048 25.3457 72.4434 25.3457C70.7931 25.3457 69.2888 24.9938 67.9307 24.2891C66.5724 23.5842 65.4887 22.5434 64.6807 21.168C63.8727 19.7754 63.4688 18.0904 63.4688 16.1133C63.4688 14.1536 63.8728 12.4775 64.6807 11.085C65.5059 9.69238 66.5979 8.64338 67.9561 7.93848C69.3143 7.23358 70.8101 6.88087 72.4434 6.88086ZM88.3984 11.9336C89.6878 11.9336 90.8484 12.226 91.8799 12.8105C92.9114 13.3779 93.7192 14.1775 94.3037 15.209C94.8882 16.2233 95.1806 17.3665 95.1807 18.6387C95.1807 19.9109 94.8883 21.0632 94.3037 22.0947C93.7192 23.109 92.9114 23.9086 91.8799 24.4932C90.8484 25.0605 89.6878 25.3437 88.3984 25.3438C87.0918 25.3438 85.9222 25.0605 84.8906 24.4932C83.8592 23.9086 83.0513 23.109 82.4668 22.0947C81.8822 21.0632 81.5898 19.9109 81.5898 18.6387C81.5899 17.3665 81.8823 16.2233 82.4668 15.209C83.0513 14.1775 83.8592 13.3779 84.8906 12.8105C85.9222 12.226 87.0918 11.9336 88.3984 11.9336ZM138.164 11.9336C139.453 11.9336 140.614 12.226 141.646 12.8105C142.677 13.3779 143.485 14.1775 144.069 15.209C144.654 16.2233 144.946 17.3665 144.946 18.6387C144.946 19.9109 144.654 21.0632 144.069 22.0947C143.485 23.109 142.677 23.9086 141.646 24.4932C140.614 25.0605 139.453 25.3437 138.164 25.3438C136.857 25.3438 135.688 25.0605 134.656 24.4932C133.625 23.9086 132.817 23.109 132.232 22.0947C131.648 21.0632 131.355 19.9109 131.355 18.6387C131.355 17.3665 131.648 16.2233 132.232 15.209C132.817 14.1775 133.625 13.3779 134.656 12.8105C135.688 12.226 136.857 11.9336 138.164 11.9336ZM100.254 25.1406H97.082V12.1426H100.254V25.1406ZM120.703 14.1543C121.047 13.4494 121.572 12.9075 122.276 12.5293C122.998 12.1339 123.824 11.9366 124.752 11.9365C125.715 11.9365 126.557 12.1596 127.279 12.6064C128.019 13.0362 128.586 13.6385 128.981 14.4121C129.377 15.1857 129.575 16.0796 129.575 17.0938V25.1406H126.429V17.7646C126.429 16.8708 126.171 16.1488 125.655 15.5986C125.157 15.0313 124.503 14.7471 123.695 14.7471C122.818 14.7471 122.096 15.0568 121.528 15.6758C120.978 16.2947 120.703 17.0861 120.703 18.0488V25.1406H117.531V6.57227H120.703V14.1543ZM150.02 25.1406H146.848V6.57227H150.02V25.1406ZM110.158 11.9336C111.121 11.9336 111.963 12.1575 112.686 12.6045C113.425 13.0343 113.992 13.6356 114.388 14.4092C114.783 15.1829 114.981 16.0774 114.981 17.0918V25.1377H111.835V17.7617C111.835 16.8679 111.577 16.1458 111.062 15.5957C110.563 15.0284 109.909 14.7452 109.102 14.7451C108.225 14.7451 107.502 15.0539 106.935 15.6729C106.384 16.2918 106.109 17.0831 106.109 18.0459V25.1377H102.938V12.1396H106.109V14.1514C106.453 13.4465 106.978 12.9046 107.683 12.5264C108.405 12.131 109.23 11.9336 110.158 11.9336ZM158.612 14.6699C157.564 14.6699 156.721 15.031 156.085 15.7529C155.449 16.475 155.131 17.4381 155.131 18.6416C155.131 19.8449 155.449 20.8073 156.085 21.5293C156.721 22.2514 157.564 22.6133 158.612 22.6133C159.678 22.6132 160.529 22.2513 161.165 21.5293C161.818 20.8073 162.145 19.8449 162.146 18.6416C162.146 17.4381 161.818 16.475 161.165 15.7529C160.529 15.031 159.678 14.67 158.612 14.6699ZM88.3984 14.667C87.3153 14.667 86.4381 15.0371 85.7676 15.7764C85.1144 16.4984 84.7881 17.4525 84.7881 18.6387C84.7881 19.8076 85.1144 20.7617 85.7676 21.501C86.4381 22.2403 87.3153 22.6104 88.3984 22.6104C89.4643 22.6103 90.3243 22.2402 90.9775 21.501C91.6478 20.7617 91.9834 19.8076 91.9834 18.6387C91.9834 17.4698 91.6479 16.5156 90.9775 15.7764C90.3243 15.0371 89.4643 14.667 88.3984 14.667ZM138.164 14.667C137.081 14.667 136.204 15.0371 135.533 15.7764C134.88 16.4984 134.554 17.4525 134.554 18.6387C134.554 19.8076 134.88 20.7617 135.533 21.501C136.204 22.2403 137.081 22.6104 138.164 22.6104C139.23 22.6103 140.09 22.2402 140.743 21.501C141.413 20.7617 141.749 19.8076 141.749 18.6387C141.749 17.4698 141.413 16.5156 140.743 15.7764C140.09 15.0371 139.23 14.667 138.164 14.667ZM100.357 10.1055H96.9531V6.57227H100.357V10.1055Z",false]
+];
+function drawLogo(ctx, cx, y, h, dark){
+  const k=h/32; ctx.save(); ctx.translate(cx-165*k/2, y); ctx.scale(k,k);
+  const C={circle: dark?"#0A0A0A":"#FFFFFF", glyph: dark?"#DFDFE2":"#0A0A0A", text: dark?"#0A0A0A":"#FFFFFF"};
+  PC_LOGO.forEach(([role,d,eo])=>{ ctx.fillStyle=C[role]||role; ctx.fill(new Path2D(d), eo?"evenodd":"nonzero"); });
+  ctx.restore();
+}
+function initPostcard(m){
+  let theme=0; const cv=$("#pc"), ctx=cv.getContext("2d"), W=1080, H=1350;
+  const flakes=Array.from({length:80},()=>[Math.random()*W,Math.random()*H,2+Math.random()*4]);
+  const FAM="Unbounded, 'Arial Black', sans-serif";
+  const maxSize=(lines,maxW,start)=>{ let s=start; for(;s>28;s-=2){ ctx.font=`900 ${s}px ${FAM}`; if(lines.every(l=>ctx.measureText(l).width<=maxW)) break; } return s; };
+  function headline(txt, cy, T){
+    txt=(txt||"").toUpperCase().trim(); if(!txt) return;
+    let lines=[txt], s=maxSize(lines,940,132);
+    if(s<70 && txt.includes(" ")){ // split into two balanced lines
+      const cm=txt.indexOf(", "); const sp=cm>0 ? cm+1 : [...txt.matchAll(/ /g)].map(x=>x.index).sort((a,b)=>Math.abs(a-txt.length/2)-Math.abs(b-txt.length/2))[0];
+      lines=[txt.slice(0,sp),txt.slice(sp+1)]; s=Math.min(90,maxSize(lines,940,132));
+    }
+    ctx.font=`900 ${s}px ${FAM}`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=T.ink;
+    if(T.glow){ ctx.shadowColor=T.glow; ctx.shadowBlur=28; }
+    const lh=s*1.04, y0=cy-(lines.length-1)*lh/2;
+    lines.forEach((l,i)=>ctx.fillText(l,W/2,y0+i*lh)); ctx.shadowBlur=0;
+  }
+  const val=(id,ph)=>$(id).value.trim()||ph;
+  const draw=()=>{
+    const T=PC_THEMES[theme];
+    const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,T.bg[0]); g.addColorStop(1,T.bg[1]); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=T.snow; flakes.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()});
+    const halo=ctx.createRadialGradient(540,700,40,540,700,420); halo.addColorStop(0,T.halo); halo.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=halo; ctx.fillRect(0,250,W,900);
+    ctx.strokeStyle=T.frame; ctx.setLineDash([16,12]); ctx.lineWidth=3; ctx.strokeRect(30,30,W-60,H-60); ctx.setLineDash([]);
+    // classified header + signal bar
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=T.accent; ctx.font="700 24px 'JetBrains Mono', monospace";
+    ctx.fillText(t("pc_head"),W/2,82);
+    for(let i=0;i<10;i++){ ctx.fillStyle = i<8 ? T.accent : T.frame; ctx.fillRect(W/2-195+i*40,108,34,10); }
+    headline(val("#pcTop",""), 240, T);
+    ctx.save(); ctx.translate(540,345); ctx.scale(.8,.8); ctx.translate(-540,-300); drawSanta(ctx,T); ctx.restore();
+    // TOP SECRET stamp
+    ctx.save(); ctx.translate(205,560); ctx.rotate(-.2); ctx.strokeStyle="#e3262f"; ctx.lineWidth=6; ctx.strokeRect(-130,-36,260,72);
+    ctx.fillStyle="#e3262f"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font=`900 26px ${FAM}`;
+    let ss=26; while(ctx.measureText(t("pc_stamp")).width>230 && ss>14){ ss-=2; ctx.font=`900 ${ss}px ${FAM}`; } ctx.fillText(t("pc_stamp"),0,2); ctx.restore();
+    headline(val("#pcBottom",""), 1104, T);
+    const to=val("#pcTo",t("pc_to_ph")), from=val("#pcFrom",t("pc_from_ph"));
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=T.accent; ctx.font="700 28px 'JetBrains Mono', monospace";
+    ctx.fillText(`${t("pc_to_c")}: ${to.toUpperCase()}  ·  ${t("pc_from_c")}: ${from.toUpperCase()}`,W/2,1196);
+    drawLogo(ctx, W/2, 1246, 46, T.ink==="#141414");
+  };
+  const phrases=t("pc_phrases");
+  const setPhrase=i=>{ $("#pcTop").value=phrases[i][0]; $("#pcBottom").value=phrases[i][1]; document.querySelectorAll(".pc-chip").forEach((c,k)=>c.classList.toggle("sel",k===i)); draw(); };
+  setPhrase(0);
+  document.fonts.ready.then(draw);
+  $("#pcPhrases").addEventListener("click",e=>{ const b=e.target.closest(".pc-chip"); if(b) setPhrase(+b.dataset.i); });
+  ["#pcTop","#pcBottom"].forEach(s=>$(s).addEventListener("input",()=>{ document.querySelectorAll(".pc-chip").forEach(c=>c.classList.remove("sel")); draw(); }));
+  ["#pcTo","#pcFrom"].forEach(s=>$(s).addEventListener("input",draw));
+  $("#pcThemes").addEventListener("click",e=>{ const b=e.target.closest(".pc-theme"); if(!b) return; theme=+b.dataset.i; document.querySelectorAll(".pc-theme").forEach(x=>x.classList.toggle("sel",x===b)); draw(); });
+  $("#pcDl").addEventListener("click", e=>{ draw(); const a=document.createElement("a"); a.download="coinhold-christmas-postcard.png"; a.href=cv.toDataURL("image/png"); a.click();
+    complete(m,{postcard:{theme:I18N.en.pc_themes[theme],top:$("#pcTop").value.trim(),bottom:$("#pcBottom").value.trim(),to:$("#pcTo").value.trim(),from:$("#pcFrom").value.trim()}}, e.currentTarget); });
+  $("#pcShare").addEventListener("click", async ()=>{ draw();
+    cv.toBlob(async blob=>{ const file=new File([blob],"coinhold-postcard.png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:t("doc_title"),text:t("share_text")+" "+CONFIG.CAMPAIGN_URL}); }catch(e){} }
+      else shareCampaign(); }); });
+}
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+async function sha256(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+// Re-encode screenshots as JPEG up to 2000px on the long side; keeps the original if the browser can't decode it (e.g. HEIC in Chrome)
+async function prepareShot(f){
+  try{
+    const url=URL.createObjectURL(f);
+    const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    const k=Math.min(1, 2000/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+    const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));
+    if(blob && blob.size < f.size) return new File([blob], (f.name||"screenshot").replace(/\.[^.]+$/,"")+".jpg", {type:"image/jpeg"});
+  }catch(e){}
+  return f;
+}
+function fileToBase64(f){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=rej; r.readAsDataURL(f); }); }
+async function shareCampaign(){ const url=CONFIG.CAMPAIGN_URL+"?lang="+LANG; const data={title:t("doc_title"),text:t("share_text"),url};
+  if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(data.text+" "+url); toast(t("t_copied")); }
+  catch(e){ const l=$("#fLink"); toast(url); if(l && !l.value) l.placeholder=url; } }
+let tt; function toast(s){ const el=$("#toast"); el.textContent=s; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),3200); }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+$("#tncLink").href = CONFIG.TNC_URL;
+$("#ftTg").href = CONFIG.LINKS.telegram; $("#ftX").href = CONFIG.LINKS.x; $("#ftIg").href = CONFIG.LINKS.instagram;
+$("#ftMail").href = "mailto:" + CONFIG.LINKS.support; $("#ftMail").textContent = CONFIG.LINKS.support;
+if(params.has("reset")){ try{ localStorage.removeItem(KEY); }catch(e){} state={done:{}};
+  const u=new URL(location.href); u.searchParams.delete("reset"); history.replaceState(null,"",u); }
+if(FORM_MODE){ document.documentElement.classList.add("form-mode");
+  // Missions 07–08 take a post link instead of a screenshot
+  MISSIONS.filter(m=>m.kind==="upload").forEach(m=>{
+    m.en.cta="Send link"; m.ru.cta="Отправить ссылку";
+    m.en.req=m.en.req.replace("Upload a screenshot","Paste the link to your post");
+    m.ru.req=m.ru.req.replace("Загрузи скриншот","Вставь ссылку на пост"); }); }
+if(PREVIEW){ const b=$("#previewBar"); b.hidden=false; b.textContent = `PREVIEW MODE · ${/^\d+$/.test(params.get("preview")||"")?`simulating day ${params.get("preview")}`:"all doors unlocked"} · ${FORM_MODE?"Google Form connected":CONFIG.SUPABASE_URL?"database connected":CONFIG.SHEET_ENDPOINT?"server connected":"database NOT connected (offline)"} · add ?reset to clear your local progress`; }
+document.addEventListener("click", e=>{
+  const lb=e.target.closest(".lang-switch button"); if(lb){ if(lb.dataset.lang!==LANG) setLang(lb.dataset.lang); return; }
+  if(e.target.closest("[data-restore]")){ e.preventDefault(); const em=$("#fEmail"); openRestore(em?em.value.trim():""); return; }
+  const d=e.target.closest("[data-day]"); if(d){ openDay(+d.dataset.day); return; }
+  const o=e.target.closest("[data-open-day]"); if(o){ e.preventDefault(); openDay(+o.dataset.openDay); }
+});
+$("#headerCta").addEventListener("click", e=>{ e.preventDefault(); openDay(1); });
+$("#mClose").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+$("#rvClose").addEventListener("click", ()=>{ $("#reveal").classList.remove("show","stamped"); document.getElementById("calendar").scrollIntoView({behavior:"smooth"}); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeModal(); $("#reveal").classList.remove("show","stamped"); } });
+applyStatic(); renderAll(); renderCountdown(); setInterval(renderCountdown,1000);
+</script>
+</body>
+</html>
