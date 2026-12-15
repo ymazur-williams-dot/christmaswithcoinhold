@@ -856,10 +856,29 @@ let state = load();
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {} }catch(e){ return {} } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)) }catch(e){} }
 state.done = state.done || {};
+// Affiliate click ID: accepted as ?click_id= or ?clickid=; the latest one is kept in state and is not
+// overwritten by later visits without it. It is saved with the entry (first_utm / last_utm) and passed on to
+// coinhold.io links (same parameter name) and to app OneLinks (af_sub4).
+const CLICK_KEYS = ["click_id", "clickid"];
 (function attribution(){
-  const utm = {}; ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(params.get(k)) utm[k]=params.get(k) });
+  const utm = {}; ["utm_source","utm_medium","utm_campaign","utm_content","utm_term",...CLICK_KEYS].forEach(k=>{ if(params.get(k)) utm[k]=params.get(k).slice(0,200) });
+  const ck = CLICK_KEYS.find(k=>params.get(k));
+  if(ck){ state.clickid = params.get(ck).slice(0,200); state.clickidKey = ck; }
   if(Object.keys(utm).length){ if(!state.firstTouch) state.firstTouch = utm; state.lastTouch = utm; save(); }
 })();
+// Add the click ID to outgoing links at click time (header, footer, Mission 03, website/app buttons in Missions 02, 04, 05).
+// Existing parameters (UTM, GA's _gl) are kept.
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]"), id = state.clickid;
+  if (!a || !id) return;
+  try {
+    const u = new URL(a.href);
+    if (/(^|\.)coinhold\.io$/.test(u.hostname)) u.searchParams.set(state.clickidKey || "click_id", id);
+    else if (/\.onelink\.me$/.test(u.hostname)) u.searchParams.set("af_sub4", id);
+    else return;
+    a.href = u.toString();
+  } catch (err) {}
+}, true);
 const codes = () => MISSIONS.reduce((s,m)=> s + (state.done[m.day] ? m.codes : 0), 0);
 const cleared = () => MISSIONS.filter(m=>state.done[m.day]).length;
 
@@ -1181,7 +1200,7 @@ function wireForm(m){
       if(res && res.error==="duplicate"){ toast(t("already_enlisted")); openRestore(email); return; }
       if(!res || res.ok===false){ fErr(res && res.error==="network" ? t("e_network") : errText(res)); return; }
       state.email=email; state.agentId=res.agentId||agentId; state.wishlist=wl;
-      const before=codes(), beforeN=cleared(); state.done[1]=new Date().toISOString(); save(); track("advent_register", {mission_day:1, wishlist_size: wl.length, wishlist: wl.join(","), language: LANG}); closeModal(); renderAll(); revealCodes(2,before,codes(),beforeN);
+      const before=codes(), beforeN=cleared(); state.done[1]=new Date().toISOString(); save(); track("advent_register", {mission_day:1, wishlist_size: wl.length, wishlist: wl.join(","), language: LANG, click_id: state.clickid || null}); closeModal(); renderAll(); revealCodes(2,before,codes(),beforeN);
     });
   }
   if(m.kind==="product"){ $("#fDone").addEventListener("click", e=>complete(m,{selfReported:true},e.currentTarget)); }
