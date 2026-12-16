@@ -167,6 +167,12 @@ section.block{padding:72px 0}
 .empty-dash{display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:center;height:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .form-mode [data-restore]{display:none!important}
+.notice{display:flex;gap:14px;align-items:flex-start;margin:0 0 28px;padding:16px 18px;border:1px solid rgba(255,176,32,.45);border-left:4px solid var(--amber);border-radius:14px;background:rgba(255,176,32,.07);color:var(--amber)}
+.notice svg{flex:none;margin-top:2px}
+.notice b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
+.notice p{margin:0;color:var(--text-2);font-size:.9375rem;line-height:1.55}
+.m-note{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.3);color:var(--text-2);font-size:.8125rem;line-height:1.5}
+.m-note b{color:var(--amber)}
 .link-row .btn{flex:1 1 230px;justify-content:center;text-align:center}
 .row > .btn{flex:1}
 
@@ -402,6 +408,10 @@ textarea{min-height:110px;resize:vertical}
       <h2 class="display" data-i18n="cal_h2"></h2>
       <p class="muted" data-i18n="cal_sub"></p>
     </div>
+    <div class="notice" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+      <div><b data-i18n="disc_title"></b><p data-i18n="disc_body"></p></div>
+    </div>
     <div class="calendar" id="doors"></div>
   </div>
 </section>
@@ -546,7 +556,10 @@ en: {
   ],
   dash_eyebrow: "Agent dossier", dash_h2: "Your Secret Codes", balance: "Code balance",
   not_enlisted: "Agent not enlisted", agent_id: "AGENT ID",
-  provisional: "Codes stay provisional until we verify your missions after Dec 24.",
+  provisional: "Codes here show your progress on this page. They count only after we manually verify each mission after December 24.",
+  disc_title: "Progress on this page isn't a confirmation",
+  disc_body: "Marking a mission as done only updates your progress here. Our team checks every mission manually after December 24, and Codes count only for missions you actually completed. Pressing “Done” or “Mission cleared” without doing the mission earns nothing.",
+  note_label: "Heads up:", disc_short: "marking this mission done only updates your progress on this page. We check every mission manually, and Codes count only if you actually completed it.",
   wl_tracker: "Wishlist tracker", wl_locked: "Wishlist tracker · locked",
   wl_empty_h: "No wishlist on file yet",
   wl_empty_p: "Complete Mission 01 to enlist, pick up to three gifts and see how many Codes you need for each draw.",
@@ -566,6 +579,7 @@ en: {
     ["Can I join late?","Yes. All missions stay open through December 24, 23:59 UTC, so you can do them all in one day."],
     ["What are Secret Codes?","They're campaign points. We count them to check which prize draws you can enter, so you don't need to enter them anywhere. They have no cash or crypto value and can't be transferred."],
     ["Who can take part?","Anyone 18+ (or the age of majority where you live) with a Coinhold account, KYC completed where required, in an eligible country. One profile per person."],
+    ["If I press “Done”, do I get the Codes?","Not by itself. The Codes on this page show your progress. After December 24 our team checks every mission manually, and only missions you actually completed count toward the draws."],
     ["Does reaching a Code target mean I've won?","No. It qualifies you for that gift's draw, as long as the gift is on your wishlist and we've verified your Codes."],
     ["Can I change my wishlist?","No, it locks when you register."],
     ["I switched phones. How do I see my Codes?","Tap \"Restore progress\" and enter the email you enlisted with."],
@@ -582,7 +596,7 @@ en: {
   ft_copy: "EMCD 2026 © All rights reserved", ft_campaign_terms: "Terms and Conditions", ft_contact: "Contact us:",
   st_active: "STATUS: ACTIVE", st_cleared: "STATUS: CLEARED", closes: "OPEN UNTIL DEC 24 · 23:59 UTC",
   requirements: "Requirements.",
-  done_msg: "Mission cleared. +{n} {codes} in your balance.", done_pending: "Mission cleared. +{n} {codes} in your balance, pending verification.",
+  done_msg: "Mission cleared. +{n} {codes} in your balance.", done_pending: "Marked as done. +{n} {codes} added to your progress. They count once we verify the mission.",
   email_label: "Coinhold account email", email_ph: "agent@example.com",
   wl_label: "Wishlist — choose up to 3 gifts",
   tnc_accept: "I accept the <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">campaign Terms and Conditions</a>, confirm I'm 18+ with one profile per person, and understand my wishlist locks once I submit.",
@@ -648,7 +662,10 @@ ru: {
   ],
   dash_eyebrow: "Досье агента", dash_h2: "Твои Секретные коды", balance: "Баланс кодов",
   not_enlisted: "Агент не зарегистрирован", agent_id: "ID АГЕНТА",
-  provisional: "Коды предварительные: мы проверим выполнение миссий после 24 декабря.",
+  provisional: "Коды здесь показывают твой прогресс на странице. Они засчитаются только после ручной проверки каждой миссии после 24 декабря.",
+  disc_title: "Прогресс на странице — ещё не подтверждение",
+  disc_body: "Отметка о выполнении миссии только обновляет твой прогресс на этой странице. После 24 декабря наша команда вручную проверит каждую миссию, и коды засчитаются только за те, что ты действительно выполнил. Если просто нажать «Готово» или «Миссия выполнена», не выполнив задание, коды не начислятся.",
+  note_label: "Важно:", disc_short: "отметка о выполнении только обновляет твой прогресс на этой странице. Мы проверяем каждую миссию вручную, и коды засчитаются, только если ты действительно её выполнил.",
   wl_tracker: "Вишлист", wl_locked: "Вишлист · зафиксирован",
   wl_empty_h: "Вишлиста пока нет",
   wl_empty_p: "Выполни Миссию 01, выбери до трёх подарков и смотри, сколько кодов осталось до каждого розыгрыша.",
@@ -668,6 +685,7 @@ ru: {
     ["Можно присоединиться позже?","Да. Все миссии доступны до 24 декабря, 23:59 UTC, так что их можно выполнить хоть за один день."],
     ["Что такое Секретные коды?","Это баллы кампании. По ним мы определяем, в каких розыгрышах ты участвуешь, поэтому вводить их никуда не нужно. Они не имеют денежной или криптовалютной ценности и не передаются."],
     ["Кто может участвовать?","Все от 18 лет (или с возраста совершеннолетия в твоей стране), у кого есть аккаунт Coinhold, пройден KYC, если он требуется, и кто живёт в разрешённой стране. Один профиль на человека."],
+    ["Если я нажму «Готово», коды начислятся?","Не сразу. Коды на странице показывают твой прогресс. После 24 декабря наша команда вручную проверит каждую миссию, и в розыгрышах учтутся только те, что ты действительно выполнил."],
     ["Если я набрал порог, я выиграл?","Нет. Это даёт право участвовать в розыгрыше подарка, если он есть в твоём вишлисте и мы подтвердили твои коды."],
     ["Можно изменить вишлист?","Нет, он фиксируется при регистрации."],
     ["Я сменил телефон. Как увидеть свои коды?","Нажми «Восстановить прогресс» и введи почту, с которой регистрировался."],
@@ -684,7 +702,7 @@ ru: {
   ft_copy: "EMCD 2026 © Все права защищены", ft_campaign_terms: "Правила акции", ft_contact: "Связаться с нами:",
   st_active: "СТАТУС: АКТИВНА", st_cleared: "СТАТУС: ВЫПОЛНЕНА", closes: "ДОСТУПНА ДО 24 ДЕК · 23:59 UTC",
   requirements: "Условия.",
-  done_msg: "Миссия выполнена. +{n} {codes} на твоём балансе.", done_pending: "Миссия выполнена. +{n} {codes} на твоём балансе, ждут проверки.",
+  done_msg: "Миссия выполнена. +{n} {codes} на твоём балансе.", done_pending: "Отмечено как выполненное. +{n} {codes} в твоём прогрессе. Они засчитаются после проверки миссии.",
   email_label: "Почта от аккаунта Coinhold", email_ph: "agent@example.com",
   wl_label: "Вишлист — выбери до 3 подарков",
   tnc_accept: "Я принимаю <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">правила акции</a> (на английском), подтверждаю, что мне есть 18 лет и у меня один профиль, и понимаю, что после отправки вишлист изменить нельзя.",
@@ -1093,8 +1111,9 @@ function openDay(day){
   pendingFile = null; currentModal = day;
   const done = !!state.done[day];
   const body = done
-    ? `<div class="status-done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4dff8f" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>${t(m.kind==="product"||m.kind==="upload"?"done_pending":"done_msg",{n:m.codes,codes:codesWord(m.codes)})}</span></div>`
+    ? `<div class="status-done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4dff8f" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>${t("done_pending",{n:m.codes,codes:codesWord(m.codes)})}</span></div>`
     : missionForm(m);
+  const note = day===1 ? "" : `<p class="m-note"><b>${t("note_label")}</b> ${t("disc_short")}</p>`;
   $("#mBody").innerHTML = `
     <div class="file-head">
       <div class="signal"><div class="segs">${segs(day)}</div><span class="lbl">${t("signal",{p:day*10})}</span></div>
@@ -1107,7 +1126,7 @@ function openDay(day){
     <div class="file-meta"><span class="tag ${done?"":"on"}">${done?t("st_cleared"):t("st_active")}</span><span class="tag">${t("closes")}</span></div>
     <p class="brief">${esc(tx.brief)}</p>
     <div class="req"><b style="color:var(--text)">${t("requirements")}</b> ${esc(tx.req)}</div>
-    ${body}`;
+    ${body}${note}`;
   $("#modal .sheet").scrollTop = 0;
   showModal();
   wireForm(m);
